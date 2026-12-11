@@ -94,7 +94,16 @@ function AcademicPage() {
             <li className="core-course" key={course.code}>
               <CourseMeta course={course} />
               <h3>{course.title}</h3>
-              <CourseDetails course={course} />
+              {course.topics && <p className="course-topics">{course.topics}</p>}
+              {course.highlight && (
+                <details className="core-more">
+                  <summary>What I did <span className="course-chevron" aria-hidden="true" /></summary>
+                  <p>{course.highlight}</p>
+                </details>
+              )}
+              {course.related && (
+                <a className="project-origin" href={course.related.href}>{course.related.label} <span aria-hidden="true">→</span></a>
+              )}
             </li>
           ))}
         </ul>

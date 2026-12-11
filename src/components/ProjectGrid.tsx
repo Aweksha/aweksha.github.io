@@ -1,21 +1,15 @@
 import type { ReactNode } from "react";
-import { projectsIn, type Project, type ProjectCategory } from "../data/projects";
-import { experienceHref, experiences } from "../data/experience";
-import { pages } from "../data/pages";
-import ToolTags from "./ToolTags";
-
-const linkLabels = { live: "Live site", code: "Code", video: "Watch demo" } as const;
+import { projectHref, projectsIn, type Project, type ProjectCategory } from "../data/projects";
+import CompactTags from "./CompactTags";
 
 /**
- * One project card. A project with `experience` set links back to that role;
- * `onExperiencePage` swaps that for a link to the project's own tab.
+ * One small project card: what it is, a few tools, and "Read more".
+ * The whole card opens the project's own page, where the details live.
+ * A live site link stays on the card so people can try it straight away.
  */
-export function ProjectCard({ project, onExperiencePage = false }: { project: Project; onExperiencePage?: boolean }) {
-  const origin = project.experience ? experiences.find((e) => e.id === project.experience) : undefined;
-  const tab = pages.find((p) => p.id === project.category);
-
+export function ProjectCard({ project }: { project: Project }) {
   return (
-    <li className="project-card" id={`project-${project.id}`}>
+    <li className="project-card is-link">
       {project.image && <img className="project-image" src={project.image.src} alt={project.image.alt} loading="lazy" />}
       <div className="project-body">
         {(project.meta || project.status) && (
@@ -24,27 +18,17 @@ export function ProjectCard({ project, onExperiencePage = false }: { project: Pr
             {project.status && <p className="project-status">{project.status}</p>}
           </div>
         )}
-        <h2>{project.title}</h2>
+        <h2><a className="entry-link" href={projectHref(project)}>{project.title}</a></h2>
         <p className="project-summary">{project.summary}</p>
-        {project.highlights && <ul className="entry-bullets project-highlights">{project.highlights.map((item) => <li key={item}>{item}</li>)}</ul>}
-        {project.toolNotes && <p className="tool-hint project-tool-hint">Tap a tool to see how I used it</p>}
-        <ToolTags tags={project.tags} notes={project.toolNotes} />
-        {onExperiencePage
-          ? tab && <a className="project-origin" href={`#${tab.id}`}>See it in {tab.label} <span aria-hidden="true">→</span></a>
-          : origin && <a className="project-origin" href={experienceHref(origin)}>From my time at {origin.organization} <span aria-hidden="true">→</span></a>}
-        {project.links && (
-          <div className="project-links">
-            {(Object.keys(linkLabels) as (keyof typeof linkLabels)[]).map((kind) => {
-              const href = project.links?.[kind];
-              return href ? (
-                <a key={kind} className={kind === "live" ? "button-primary" : "button-secondary"} href={href} target="_blank" rel="noreferrer">
-                  {linkLabels[kind]} <span aria-hidden="true">↗</span>
-                  <span className="visually-hidden"> (opens in a new tab)</span>
-                </a>
-              ) : null;
-            })}
-          </div>
-        )}
+        <CompactTags tags={project.tags} />
+        <div className="card-footer">
+          <span className="entry-more" aria-hidden="true">Read more <span>→</span></span>
+          {project.links?.live && (
+            <a className="card-live" href={project.links.live} target="_blank" rel="noreferrer">
+              Try it <span aria-hidden="true">↗</span><span className="visually-hidden"> (opens {project.title} in a new tab)</span>
+            </a>
+          )}
+        </div>
       </div>
     </li>
   );

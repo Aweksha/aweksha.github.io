@@ -5,7 +5,7 @@
 import { describe, expect, it } from "vitest";
 import { courses } from "./academics";
 import { experiences } from "./experience";
-import { projects } from "./projects";
+import { projectHref, projects } from "./projects";
 import { pages } from "./pages";
 import { tickerItems } from "./ticker";
 import { isValidRoute, parseHash } from "../routes";
@@ -80,6 +80,7 @@ describe("projects", () => {
     if (p.experience) expect(experiences.some((e) => e.id === p.experience)).toBe(true);
     if (p.course) expect(courses.some((c) => c.code === p.course)).toBe(true);
     for (const href of Object.values(p.links ?? {})) expect(href).toMatch(/^https:\/\//);
+    expect(isValidRoute(projectHref(p))).toBe(true);
   });
 });
 

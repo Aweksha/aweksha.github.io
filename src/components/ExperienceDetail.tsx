@@ -50,7 +50,7 @@ function ExperienceDetail({ experience }: { experience: Experience }) {
         <section className="detail-projects" aria-labelledby="related-heading">
           <h2 id="related-heading">Projects from this role</h2>
           <ul className="project-grid">
-            {related.map((project) => <ProjectCard key={project.id} project={project} onExperiencePage />)}
+            {related.map((project) => <ProjectCard key={project.id} project={project} />)}
           </ul>
         </section>
       )}

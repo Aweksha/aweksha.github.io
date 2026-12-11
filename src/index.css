@@ -142,15 +142,7 @@ h2 { font-weight: 480; letter-spacing: -0.015em; font-size: 26px; line-height: 1
 .text-link:hover span { transform: translateX(3px); }
 
 /* Experience */
-.experience-list { margin-top: 64px; border-top: 1px solid var(--line-strong); }
-.experience-entry { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; padding: 40px 0; border-bottom: 1px solid var(--line); }
-.entry-meta { padding-top: 6px; display: flex; flex-direction: column; gap: 4px; }
-.entry-meta .section-label { margin-top: 10px; }
-.entry-location { font-size: 13px; color: var(--ink-3); }
-.entry-date { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.experience-entry h2 { font-size: 24px; }
 .organization { margin-top: 6px; font-size: 14px; color: var(--ink-3); line-height: 1.6; }
-.entry-highlight { margin-top: 16px; max-width: 680px; font-size: 16px; line-height: 1.7; color: var(--ink); }
 .entry-bullets { list-style: none; display: grid; gap: 9px; margin-top: 16px; max-width: 680px; }
 .entry-bullets li { position: relative; padding-left: 22px; font-size: 15px; line-height: 1.7; color: var(--ink-2); }
 .entry-bullets li::before { content: ""; position: absolute; left: 2px; top: 0.82em; width: 9px; height: 1.5px; border-radius: 2px; background: var(--accent-soft); }
@@ -158,16 +150,12 @@ h2 { font-weight: 480; letter-spacing: -0.015em; font-size: 26px; line-height: 1
 .tags li { padding: 4px 12px; background: var(--blush); border-radius: 999px; font-size: 12px; color: var(--ink-2); line-height: 1.5; }
 
 /* Experience list entries open their detail page; the title link covers the whole entry. */
-.experience-entry.is-link { position: relative; transition: background-color 0.25s ease; }
-.experience-entry.is-link:hover { background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--blush) 45%, transparent) 30%, transparent); }
 .entry-link { transition: color 0.2s ease; }
 .entry-link::after { content: ""; position: absolute; inset: 0; border-radius: 4px; }
 .entry-link:focus-visible { outline: none; }
 .entry-link:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 4px; }
-.experience-entry.is-link:hover .entry-link { color: var(--accent); }
 .entry-more { display: inline-flex; gap: 8px; margin-top: 22px; font-size: 13px; font-weight: 550; color: var(--accent); }
 .entry-more span { transition: transform 0.2s ease; }
-.experience-entry.is-link:hover .entry-more span { transform: translateX(4px); }
 
 /* Experience detail page */
 .back-link { display: inline-flex; gap: 8px; margin-bottom: 40px; font-size: 13px; color: var(--ink-2); transition: color 0.2s ease; }
@@ -224,9 +212,45 @@ h2 { font-weight: 480; letter-spacing: -0.015em; font-size: 26px; line-height: 1
 .project-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 24px; }
 .project-links a { padding: 9px 16px; font-size: 13px; }
 .project-card .tags { margin-top: 18px; }
-.project-highlights li { font-size: 14px; line-height: 1.65; }
-.project-tool-hint { margin-top: 18px; }
-.project-tool-hint + .tags { margin-top: 8px; }
+
+/* Compact cards: a short summary, a few tags, and "Read more". The whole card is the link. */
+.is-link { position: relative; }
+.project-card.is-link h2 a, .experience-card h2 a { transition: color 0.2s ease; }
+.project-card.is-link:hover .entry-link, .experience-card:hover .entry-link { color: var(--accent); }
+.project-card.is-link:hover .entry-more span, .experience-card:hover .entry-more span { transform: translateX(4px); }
+.project-card .project-summary, .experience-card-summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.project-card .tags, .experience-card .tags { gap: 6px; margin-top: 16px; }
+.project-card .tags li, .experience-card .tags li { padding: 3px 10px; font-size: 11.5px; }
+.tags .tags-more { background: transparent; border: 1px dashed var(--line-strong); color: var(--ink-3); }
+.card-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; margin-top: auto; padding-top: 22px; }
+.card-footer .entry-more { margin-top: 0; }
+.card-live { position: relative; z-index: 1; font-size: 13px; font-weight: 550; color: var(--ink-2); padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 999px; transition: border-color 0.2s ease, background-color 0.2s ease; }
+.card-live:hover { border-color: var(--accent-soft); background: var(--blush); }
+.project-body { padding: 24px; }
+.project-body h2 { font-size: 22px; }
+
+.experience-grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 20px; margin-top: 64px; }
+.experience-card { display: flex; flex-direction: column; padding: 24px; background: color-mix(in srgb, var(--surface) 55%, var(--bg)); border: 1px solid var(--line); border-radius: 22px; transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease; }
+.experience-card:hover { border-color: var(--accent-soft); transform: translateY(-3px); box-shadow: 0 16px 36px -22px color-mix(in srgb, var(--rose) 60%, transparent); }
+.experience-card-meta { display: flex; flex-wrap: wrap; gap: 4px 0; font-size: 12.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.experience-card-meta span + span::before { content: "\00a0·\00a0"; }
+.experience-card h2 { margin-top: 10px; font-size: 20px; line-height: 1.3; }
+.experience-card .organization { margin-top: 4px; font-size: 13.5px; }
+.experience-card-summary { margin-top: 12px; font-size: 14.5px; line-height: 1.65; color: var(--ink-2); }
+.experience-card .entry-more { margin-top: auto; padding-top: 20px; }
+
+.core-more { margin-top: 14px; }
+.core-more > summary { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; list-style: none; font-size: 13px; font-weight: 550; color: var(--accent); }
+.core-more > summary::-webkit-details-marker { display: none; }
+.core-more > summary .course-chevron { width: 6px; height: 6px; }
+.core-more > p { margin-top: 10px; padding: 12px 16px; border-left: 2px solid var(--accent-soft); background: color-mix(in srgb, var(--blush) 55%, transparent); border-radius: 0 12px 12px 0; font-size: 14.5px; line-height: 1.65; }
+.core-course .core-more + .project-origin { margin-top: 18px; }
+
+.detail-status { margin-top: 18px; }
+.detail-links { margin-top: 24px; padding-top: 0; }
+.detail-image { width: 100%; border-radius: 18px; border: 1px solid var(--line); }
+.text-inline { border-bottom: 1px solid var(--accent-soft); transition: color 0.2s ease; }
+.text-inline:hover { color: var(--accent); }
 .project-card:has(.tool-note) { position: relative; z-index: 5; }
 /* Academic Work */
 .academic { margin-top: 64px; display: grid; gap: 72px; }
@@ -351,8 +375,9 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .site-header nav a { padding: 14px 0; flex-shrink: 0; white-space: nowrap; }
 }
 @media (max-width: 760px) {
-  .site-header { position: static; padding: 20px 6% 0; }
-  .site-header nav { flex-wrap: wrap; overflow: visible; gap: 0 16px; padding-bottom: 4px; }
+  .site-header { padding: 16px 6% 0; }
+  /* One row you can swipe, with a fade on the right so it's clear there's more. */
+  .site-header nav { gap: 0 20px; padding-right: 24px; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
   .site-header nav a { padding: 10px 0; font-size: 11px; letter-spacing: 0.06em; }
   .site-header nav a::after { bottom: 4px; height: 1.5px; }
   .page { padding: 56px 6% 80px; }
@@ -363,13 +388,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .page-index-arrow { grid-column: 3; grid-row: 1; }
   .page-index-title { font-size: 19px; }
   .page-intro, .about-copy { font-size: 16px; }
-  .experience-list { margin-top: 40px; }
-  .experience-entry { grid-template-columns: 1fr; gap: 14px; padding: 32px 0; }
-  .entry-meta { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 0; padding-top: 0; }
-  .entry-location::before { content: "\00a0·\00a0"; }
-  .entry-meta .section-label { flex-basis: 100%; margin-top: 6px; }
   .entry-bullets li { font-size: 14.5px; }
-  .experience-entry h2 { font-size: 20px; }
   .academic { margin-top: 40px; gap: 56px; }
   .credentials { grid-template-columns: 1fr; gap: 24px; padding: 26px 22px; }
   .credential-gpa { padding: 0 0 22px; border-right: 0; border-bottom: 1px solid var(--line-strong); display: flex; align-items: baseline; gap: 14px; }

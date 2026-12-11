@@ -291,6 +291,11 @@ export const projects: Project[] = [
   // },
 ];
 
+/** A project's own page, under the tab it belongs to: "#projects/bondmind". */
+export const projectHref = (project: Project) => `#${project.category}/${project.id}`;
+
+export const findProject = (id: string) => projects.find((project) => project.id === id);
+
 export function projectsIn(category: ProjectCategory) {
   return projects.filter((project) => project.category === category);
 }

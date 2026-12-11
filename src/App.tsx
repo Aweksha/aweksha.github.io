@@ -7,10 +7,12 @@ import ContactLinks from "./components/ContactLinks";
 import ContactPage from "./components/ContactPage";
 import ProjectGrid from "./components/ProjectGrid";
 import AcademicPage from "./components/AcademicPage";
+import ProjectDetail from "./components/ProjectDetail";
 import { profile } from "./data/profile";
 import { findExperience } from "./data/experience";
+import { findProject } from "./data/projects";
 import { pageNumber, pages, type PageId } from "./data/pages";
-import { parseHash } from "./routes";
+import { parseHash, projectShownOn } from "./routes";
 
 const currentRoute = () => parseHash(window.location.hash);
 
@@ -37,6 +39,7 @@ function App() {
   const mainRef = useRef<HTMLElement>(null);
   const page = pages.find((p) => p.id === active);
   const experience = active === "experience" && detail ? findExperience(detail) : undefined;
+  const project = active !== "home" && active !== "experience" && detail && projectShownOn(active, detail) ? findProject(detail) : undefined;
 
   useEffect(() => {
     const navigate = () => {
@@ -49,22 +52,10 @@ function App() {
     return () => window.removeEventListener("hashchange", navigate);
   }, []);
 
-  // "#projects/bondmind" opens the tab, then scrolls to that card and briefly highlights it.
   useEffect(() => {
-    if (!detail || active === "experience") return;
-    const card = document.getElementById(`project-${detail}`);
-    if (!card) return;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    card.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-    card.classList.add("is-highlighted");
-    const timer = window.setTimeout(() => card.classList.remove("is-highlighted"), 1800);
-    return () => window.clearTimeout(timer);
-  }, [active, detail]);
-
-  useEffect(() => {
-    const label = experience ? `${experience.role}, ${experience.organization}` : page?.label;
+    const label = experience ? `${experience.role}, ${experience.organization}` : project ? project.title : page?.label;
     document.title = label ? `${label} · ${profile.name}` : `${profile.name} · Computer Science`;
-  }, [page, experience]);
+  }, [page, experience, project]);
 
   return (
     <>
@@ -80,9 +71,11 @@ function App() {
           ))}
         </nav>
       </header>
-      <main id="main-content" ref={mainRef} tabIndex={-1} className="page" key={experience?.id ?? active}>
+      <main id="main-content" ref={mainRef} tabIndex={-1} className="page" key={experience?.id ?? project?.id ?? active}>
         {experience ? (
           <ExperienceDetail experience={experience} />
+        ) : project && active !== "home" ? (
+          <ProjectDetail project={project} tab={active} />
         ) : page ? (
           <section aria-labelledby={`${page.id}-heading`}>
             <p className="eyebrow">{pageNumber(page.id)} / {page.eyebrow}</p>
