@@ -1,11 +1,12 @@
 /**
  * src/data/projects.ts
  *
- * Every project card on the site. `category` picks the tab it shows up on:
- *   "projects" → Selected Projects
- *   "academic" → Academic Work
- *   "fun"      → Fun Corner
- * A tab with no projects shows its "coming soon" note instead.
+ * Every project on the site. They all live on the Projects tab:
+ *   `featured: true` → a full card at the top (keep it to 3 or 4)
+ *   everything else  → the compact list below, grouped by `category`:
+ *     "projects" → personal, "academic" → from a class, "fun" → for fun
+ * Set `course` to a course code from academics.ts and that course on
+ * Academic Work gets a "Built: …" line.
  * Links are optional; only the ones you fill in become buttons.
  */
 
@@ -36,8 +37,10 @@ export type Project = {
     /** A demo video (YouTube, Loom, Google Drive) for projects that can't run online. */
     video?: string;
   };
-  /** Set when a project from another tab was built for a class; it then also shows on Academic Work. */
+  /** A course code from academics.ts, when this was built for a class. That course then says "Built: <title>". */
   course?: string;
+  /** Shown as a full card at the top of the Projects tab. */
+  featured?: boolean;
   /** The id of the role in experience.ts this came out of, if any. Links both ways. */
   experience?: string;
   /** Put the image in /public/projects/ and use "/projects/name.png". */
@@ -46,41 +49,42 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    id: "predixa",
-    title: "PREDIXA",
+    id: "reality-gap",
+    featured: true,
+    title: "The REALity Gap",
     category: "projects",
-    course: "CSE 4316 / 4317",
-    meta: "Senior Design · 2025 – 2026",
-    summary: "Our two-semester senior design capstone: a full-stack stock analytics platform that forecasts 20 large US stocks from a date about 30 days in the past, then grades every forecast against what actually happened.",
-    blurb: "Our senior design capstone: a stock analytics platform that forecasts 20 US stocks and grades every forecast.",
+    meta: "Personal project · Dec 2026",
+    summary: "A home-affordability planner: answer a few questions about your income, costs, and savings, and it works out how many years it would take to save a down payment on an entry-level home in your city, and whether you could then afford the mortgage.",
+    blurb: "Shows how many years it would take to save for a home in your city, and whether you could afford it.",
+    image: { src: "/projects/reality-gap.jpg", alt: "The REALity Gap landing page, asking how far you are from owning a home" },
     highlights: [
-      "Built the web app end to end: a React and TypeScript frontend connected to an Express API and Python machine learning services",
-      "Built the interactive stock charts, market data views, and prediction screens",
-      "Kept market data loading when a source fails: price history reads from Postgres, refreshes from Yahoo Finance once it’s a day old, and falls back to Yahoo directly if the database is down. Quotes are cached for 60 seconds to stay under API rate limits, and every response reports which source served it",
-      "Worked on model integration and evaluation: four models on 53 features, chosen by walk-forward testing and scored on untouched data from Jul 2025 to Oct 2026",
-      "The honest result: next-day direction only matched the baseline (51.9% vs. 51.8%), but volatility forecasting clearly beat it (R² 0.45 vs. 0.004), and the app shows users this track record",
-      "Set up the team’s CI/CD pipeline in Azure DevOps on my own, and demoed the platform at Senior Design Demo Day in April 2026",
+      "Simulates your savings month by month against a moving target: taxes, essential costs, debt, an emergency fund that fills first, and home prices that keep rising while you save",
+      "Names the gap holding you back: an income gap, a housing market gap where prices outrun your savings, a mortgage qualification gap, or an achievable path",
+      "Shows its work: every number on the results has a “How we calculated this” view with its formula, the inputs it used, and where each input came from",
+      "Uses real public data: 2026 federal, FICA, and state tax rules, Zillow home values for 1,204 Texas cities, and the weekly 30-year mortgage rate from FRED",
+      "Private by design: your answers never leave the browser. The data is built ahead of time as static files, and a test checks the API is read-only and can’t accept income, debt, or savings values",
+      "The calculation engine is plain TypeScript with no framework code, so every formula is unit tested on its own",
+      "Every push, and every Thursday after the new mortgage rate comes out, tests both halves, rebuilds the data, and republishes the site",
     ],
-    tags: ["React", "TypeScript", "Express", "PostgreSQL", "FastAPI", "Python", "scikit-learn", "XGBoost", "Gemini API", "Yahoo Finance", "Azure DevOps"],
+    tags: ["Angular", "TypeScript", "Tailwind CSS", "Python", "FastAPI", "SQLAlchemy", "Vitest", "pytest", "GitHub Actions"],
     toolNotes: {
-      React: "The web frontend: the landing page, the Markets page, and the stock pages with their charts and forecasts.",
-      TypeScript: "Typing the frontend, including the shape of the data it gets back from the API, like the model report.",
-      Express: "The API between the frontend and the AI service, with routes for price history, quotes, predictions, news, fundamentals, and backtests.",
-      PostgreSQL: "The database that stores daily stock prices.",
-      FastAPI: "The AI service, which exposes predictions, backtests, fundamentals, and news as endpoints.",
-      Python: "Feature engineering, model training, and walk-forward evaluation.",
-      "scikit-learn": "The random forests behind the 5-day direction, 10-day signal, and price range models, plus the logistic and ridge models they were tested against.",
-      XGBoost: "The next-day return model, chosen for having the lowest error in walk-forward testing.",
-      "Gemini API": "Labeling news headlines as bullish, bearish, or neutral.",
-      "Yahoo Finance": "The source of daily prices, company fundamentals, and news headlines.",
-      "Azure DevOps": "The team’s CI/CD pipeline, which I set up on my own.",
+      Angular: "The questionnaire and the results dashboard, including the savings chart.",
+      TypeScript: "The calculation engine: taxes, budget, savings timeline, mortgage payment, debt-to-income check, and gap classification.",
+      "Tailwind CSS": "Styling for the questionnaire and dashboard.",
+      Python: "The data build that loads tax rules, Zillow home values, and the FRED mortgage rate.",
+      FastAPI: "A read-only API for markets, tax rules, and rates. Its responses are saved as static JSON, so the live site needs no server.",
+      SQLAlchemy: "The database models for markets, home values, rates, and tax rules, each traced back to its source.",
+      Vitest: "Unit tests for every engine formula and the “How we calculated this” explanations, with a coverage report for the engine.",
+      pytest: "Tests for the data loaders, the published files, and the privacy rules.",
+      "GitHub Actions": "Tests, rebuilds the data, and publishes to GitHub Pages on every push and every week.",
     },
     links: {
-      code: "https://github.com/Aweksha/PREDIXA",
+      live: "https://aweksha.github.io/reality-gap/",
+      code: "https://github.com/Aweksha/reality-gap",
     },
-  },
-  {
+  },  {
     id: "bondmind",
+    featured: true,
     title: "bondMIND",
     category: "projects",
     meta: "Personal project · 2026",
@@ -113,43 +117,46 @@ export const projects: Project[] = [
       live: "https://aweksha.github.io/bondMIND/",
       code: "https://github.com/Aweksha/bondMIND",
     },
-  },
-  {
-    id: "reality-gap",
-    title: "The REALity Gap",
+  },  {
+    id: "predixa",
+    featured: true,
+    title: "PREDIXA",
     category: "projects",
-    meta: "Personal project · Dec 2026",
-    summary: "A home-affordability planner: answer a few questions about your income, costs, and savings, and it works out how many years it would take to save a down payment on an entry-level home in your city, and whether you could then afford the mortgage.",
-    blurb: "Shows how many years it would take to save for a home in your city, and whether you could afford it.",
-    image: { src: "/projects/reality-gap.jpg", alt: "The REALity Gap landing page, asking how far you are from owning a home" },
+    course: "CSE 4316 / 4317",
+    meta: "Senior Design · 2025 – 2026",
+    summary: "Our two-semester senior design capstone: a full-stack stock analytics platform that forecasts 20 large US stocks from a date about 30 days in the past, then grades every forecast against what actually happened.",
+    blurb: "Our senior design capstone: a stock analytics platform that forecasts 20 US stocks and grades every forecast.",
     highlights: [
-      "Simulates your savings month by month against a moving target: taxes, essential costs, debt, an emergency fund that fills first, and home prices that keep rising while you save",
-      "Names the gap holding you back: an income gap, a housing market gap where prices outrun your savings, a mortgage qualification gap, or an achievable path",
-      "Shows its work: every number on the results has a “How we calculated this” view with its formula, the inputs it used, and where each input came from",
-      "Uses real public data: 2026 federal, FICA, and state tax rules, Zillow home values for 1,204 Texas cities, and the weekly 30-year mortgage rate from FRED",
-      "Private by design: your answers never leave the browser. The data is built ahead of time as static files, and a test checks the API is read-only and can’t accept income, debt, or savings values",
-      "The calculation engine is plain TypeScript with no framework code, so every formula is unit tested on its own",
-      "Every push, and every Thursday after the new mortgage rate comes out, tests both halves, rebuilds the data, and republishes the site",
+      "Built the web app end to end: a React and TypeScript frontend connected to an Express API and Python machine learning services",
+      "Built the interactive stock charts, market data views, and prediction screens",
+      "Kept market data loading when a source fails: price history reads from Postgres, refreshes from Yahoo Finance once it’s a day old, and falls back to Yahoo directly if the database is down. Quotes are cached for 60 seconds to stay under API rate limits, and every response reports which source served it",
+      "Worked on model integration and evaluation: four models on 53 features, chosen by walk-forward testing and scored on untouched data from Jul 2025 to Oct 2026",
+      "The honest result: next-day direction only matched the baseline (51.9% vs. 51.8%), but volatility forecasting clearly beat it (R² 0.45 vs. 0.004), and the app shows users this track record",
+      "Set up the team’s CI/CD pipeline in Azure DevOps on my own, and demoed the platform at Senior Design Demo Day in April 2026",
     ],
-    tags: ["Angular", "TypeScript", "Tailwind CSS", "Python", "FastAPI", "SQLAlchemy", "Vitest", "pytest", "GitHub Actions"],
+    tags: ["React", "TypeScript", "Express", "PostgreSQL", "FastAPI", "Python", "scikit-learn", "XGBoost", "Gemini API", "Yahoo Finance", "Azure DevOps"],
     toolNotes: {
-      Angular: "The questionnaire and the results dashboard, including the savings chart.",
-      TypeScript: "The calculation engine: taxes, budget, savings timeline, mortgage payment, debt-to-income check, and gap classification.",
-      "Tailwind CSS": "Styling for the questionnaire and dashboard.",
-      Python: "The data build that loads tax rules, Zillow home values, and the FRED mortgage rate.",
-      FastAPI: "A read-only API for markets, tax rules, and rates. Its responses are saved as static JSON, so the live site needs no server.",
-      SQLAlchemy: "The database models for markets, home values, rates, and tax rules, each traced back to its source.",
-      Vitest: "Unit tests for every engine formula and the “How we calculated this” explanations, with a coverage report for the engine.",
-      pytest: "Tests for the data loaders, the published files, and the privacy rules.",
-      "GitHub Actions": "Tests, rebuilds the data, and publishes to GitHub Pages on every push and every week.",
+      React: "The web frontend: the landing page, the Markets page, and the stock pages with their charts and forecasts.",
+      TypeScript: "Typing the frontend, including the shape of the data it gets back from the API, like the model report.",
+      Express: "The API between the frontend and the AI service, with routes for price history, quotes, predictions, news, fundamentals, and backtests.",
+      PostgreSQL: "The database that stores daily stock prices.",
+      FastAPI: "The AI service, which exposes predictions, backtests, fundamentals, and news as endpoints.",
+      Python: "Feature engineering, model training, and walk-forward evaluation.",
+      "scikit-learn": "The random forests behind the 5-day direction, 10-day signal, and price range models, plus the logistic and ridge models they were tested against.",
+      XGBoost: "The next-day return model, chosen for having the lowest error in walk-forward testing.",
+      "Gemini API": "Labeling news headlines as bullish, bearish, or neutral.",
+      "Yahoo Finance": "The source of daily prices, company fundamentals, and news headlines.",
+      "Azure DevOps": "The team’s CI/CD pipeline, which I set up on my own.",
     },
     links: {
-      live: "https://aweksha.github.io/reality-gap/",
-      code: "https://github.com/Aweksha/reality-gap",
+      code: "https://github.com/Aweksha/PREDIXA",
     },
   },
+
+
   {
     id: "research-migration-lab",
+    featured: true,
     title: "Research Migration Lab",
     category: "projects",
     meta: "Personal project · Nov 2026",
@@ -185,6 +192,7 @@ export const projects: Project[] = [
     id: "autonomous-robot-navigation",
     title: "Autonomous Robots",
     category: "academic",
+    course: "CSE 4360",
     meta: "CSE 4360 · Fall 2026 · Team of 3",
     summary: "Built three LEGO EV3 robots that plan, react and compete on their own: a map-based navigator, a fire-fighting robot with no map, and a soccer robot that plays against another team’s robot.",
     blurb: "Three LEGO EV3 robots that find their way on a map, put out a fire, and play soccer on their own.",
@@ -217,6 +225,7 @@ export const projects: Project[] = [
     id: "printtokens-testing",
     title: "Software Testing & Maintenance",
     category: "academic",
+    course: "CSE 4321",
     meta: "CSE 4321 · Spring 2026",
     summary: "Found and fixed the faults in a Java tokenizer program, then proved the fixes with systematic testing.",
     blurb: "Found and fixed the faults in a Java tokenizer, then proved the fixes with systematic tests.",
@@ -236,6 +245,7 @@ export const projects: Project[] = [
     id: "restaurant-data-analysis",
     title: "Restaurant Data Analysis",
     category: "academic",
+    course: "CSE 4334",
     meta: "CSE 4334 · Spring 2026",
     summary: "Explored a dataset of 9,343 restaurants across 3,361 US cities to find patterns in what restaurants have in common.",
     blurb: "Clustered and modeled 9,343 restaurants across 3,361 US cities to find what they have in common.",
@@ -257,6 +267,7 @@ export const projects: Project[] = [
     id: "client-server-networking",
     title: "Client-Server Network Programming",
     category: "academic",
+    course: "CSCI 3761",
     meta: "CSCI 3761 · CU Denver · Spring 2024",
     summary: "Wrote client and server programs in C to learn how networked applications talk to each other.",
     blurb: "Client and server programs in C that show how networked applications talk to each other.",
@@ -353,14 +364,23 @@ export const projects: Project[] = [
 ];
 
 /** A project's own page, under the tab it belongs to: "#projects/bondmind". */
-export const projectHref = (project: Project) => `#${project.category}/${project.id}`;
+/** Every project page lives on the Projects tab. */
+export const projectHref = (project: Project) => `#projects/${project.id}`;
 
 export const findProject = (id: string) => projects.find((project) => project.id === id);
 
-export function projectsIn(category: ProjectCategory) {
-  return projects.filter((project) => project.category === category);
-}
+/** Non-featured projects of one kind, for the compact list. */
+export const moreProjectsIn = (category: ProjectCategory) => projects.filter((p) => !p.featured && p.category === category);
 
+export const featuredProjects = projects.filter((p) => p.featured);
+
+/** The order the Projects tab shows them in, which the Previous / Next links follow too. */
+export const projectsInPageOrder = [...featuredProjects, ...moreProjectsIn("projects"), ...moreProjectsIn("academic"), ...moreProjectsIn("fun")];
+
+/** Projects built for a course, by course code. */
+export const projectsForCourse = (code: string) => projects.filter((p) => p.course === code);
+
+/** Projects that came out of a role in experience.ts. */
 export function projectsFrom(experienceId: string) {
   return projects.filter((project) => project.experience === experienceId);
 }

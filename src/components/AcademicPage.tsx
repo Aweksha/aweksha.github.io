@@ -1,6 +1,5 @@
 import { coursesIn, credentials, type Course } from "../data/academics";
-import { projects as allProjects } from "../data/projects";
-import { ProjectCard } from "./ProjectGrid";
+import { projectHref, projectsForCourse } from "../data/projects";
 
 function CourseMeta({ course }: { course: Course }) {
   return (
@@ -8,7 +7,20 @@ function CourseMeta({ course }: { course: Course }) {
       <span className="course-code">{course.code}</span>
       <span>{course.term}</span>
       {course.school && <span>{course.school}</span>}
-      {course.inProgress && <span className="course-status">In progress</span>}
+    </p>
+  );
+}
+
+/** "Built: Restaurant Data Analysis", linking to each project made in this class. */
+function CourseBuilt({ course }: { course: Course }) {
+  const built = projectsForCourse(course.code);
+  if (built.length === 0) return null;
+  return (
+    <p className="course-built">
+      <span>Built:</span>
+      {built.map((project, i) => (
+        <span key={project.id}>{i > 0 && ", "}<a href={projectHref(project)}>{project.title}</a></span>
+      ))}
     </p>
   );
 }
@@ -17,6 +29,7 @@ function CourseDetails({ course }: { course: Course }) {
   return (
     <>
       {course.topics && <p className="course-topics">{course.topics}</p>}
+      <CourseBuilt course={course} />
       {course.highlight && (
         <p className="course-highlight"><span className="section-label">What I did</span>{course.highlight}</p>
       )}
@@ -35,7 +48,10 @@ function CourseRows({ items }: { items: Course[] }) {
           <details className="course-row">
             <summary>
               <span className="course-code">{course.code}</span>
-              <span className="course-title">{course.title}</span>
+              <span className="course-title">
+                {course.title}
+                {projectsForCourse(course.code).map((project) => <span className="course-built-hint" key={project.id}>Built: {project.title}</span>)}
+              </span>
               <span className="course-term">{course.term}{course.school && ` · ${course.school}`}</span>
               <span className="course-chevron" aria-hidden="true" />
             </summary>
@@ -47,14 +63,12 @@ function CourseRows({ items }: { items: Course[] }) {
   );
 }
 
-/** Credentials, then any class projects, then coursework from most to least relevant. */
+/** Credentials, then coursework from most to least relevant, with what I built in each class. */
 function AcademicPage() {
   const upper = coursesIn("upper");
-  const current = upper.filter((c) => c.inProgress);
-  const completed = upper.filter((c) => !c.inProgress && !c.secondary);
-  const more = upper.filter((c) => !c.inProgress && c.secondary);
+  const main = upper.filter((c) => !c.secondary);
+  const more = upper.filter((c) => c.secondary);
   const genEds = coursesIn("gened");
-  const projects = allProjects.filter((p) => p.category === "academic" || p.course);
 
   return (
     <div className="academic">
@@ -94,12 +108,6 @@ function AcademicPage() {
         )}
       </section>
 
-      {projects.length > 0 && (
-        <section className="course-section" aria-labelledby="academic-projects-heading">
-          <h2 id="academic-projects-heading" className="course-section-title">Featured class projects</h2>
-          <ul className="project-grid">{projects.map((project) => <ProjectCard key={project.id} project={project} />)}</ul>
-        </section>
-      )}
 
       <section className="course-section" aria-labelledby="core-heading">
         <h2 id="core-heading" className="course-section-title">Core coursework</h2>
@@ -109,6 +117,7 @@ function AcademicPage() {
               <CourseMeta course={course} />
               <h3>{course.title}</h3>
               {course.topics && <p className="course-topics">{course.topics}</p>}
+              <CourseBuilt course={course} />
               {course.highlight && (
                 <details className="core-more">
                   <summary>What I did <span className="course-chevron" aria-hidden="true" /></summary>
@@ -125,13 +134,8 @@ function AcademicPage() {
 
       <section className="course-section" aria-labelledby="upper-heading">
         <h2 id="upper-heading" className="course-section-title">Upper-level coursework</h2>
-        <p className="course-section-note">Open a course to see what it covered.</p>
-        {[{ label: "Currently taking", items: current }, { label: "Completed", items: completed }].map(({ label, items }) => (
-          <div className="course-group" key={label}>
-            <p className="section-label">{label}</p>
-            <CourseRows items={items} />
-          </div>
-        ))}
+        <p className="course-section-note">Most relevant first. Open a course to see what it covered.</p>
+        <div className="course-group"><CourseRows items={main} /></div>
         <details className="gened course-more">
           <summary>
             <span>More upper-level coursework</span>
@@ -179,7 +183,7 @@ function AcademicPage() {
             <li key={course.code}>
               <span className="course-code">{course.code}</span>
               <span className="course-title">{course.title}</span>
-              <span className="course-term">{course.inProgress ? "In progress" : course.term}{course.school && ` · ${course.school}`}</span>
+              <span className="course-term">{course.term}{course.school && ` · ${course.school}`}</span>
             </li>
           ))}
         </ul>

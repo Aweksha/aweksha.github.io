@@ -14,21 +14,15 @@ export const pages = [
   },
   {
     id: "projects",
-    label: "Selected Projects",
+    label: "Projects",
     eyebrow: "Things I build",
-    intro: "Full-stack, data, and fintech builds, with the problems, decisions, and tradeoffs behind each one.",
+    intro: "Full-stack, data, and fintech builds up top, then class projects and a few things I made for fun.",
   },
   {
     id: "academic",
     label: "Academic Work",
     eyebrow: "From the classroom",
-    intro: "A 4.0 GPA, class projects, and the coursework behind them, from machine learning to project management.",
-  },
-  {
-    id: "fun",
-    label: "Fun Corner",
-    eyebrow: "A little curiosity",
-    intro: "Small experiments, hobby projects, and ideas followed just to see where they go.",
+    intro: "A 4.0 GPA and the coursework behind it, from software engineering and databases to machine learning, with what I built in each class.",
   },
   {
     id: "about",

@@ -19,7 +19,6 @@ export type Course = {
   tier: CourseTier;
   /** Set for courses taken at CU Denver before transferring. */
   school?: "CU Denver";
-  inProgress?: boolean;
   /** Upper-level only: tuck this course under "more courses" instead of showing it up front. */
   secondary?: boolean;
   topics?: string;
@@ -76,39 +75,15 @@ export const courses: Course[] = [
   },
   {
     code: "CSE 4309",
+    related: { label: "Where I used it: PREDIXA’s forecasting models", href: "#projects/predixa" },
     title: "Fundamentals of Machine Learning",
     term: "Fall 2025",
     tier: "core",
     topics: "Naive Bayes, linear regression and classifiers, neural networks and backpropagation, kernel methods, decision trees, feature selection, clustering, and reinforcement learning.",
-    related: { label: "See PREDIXA", href: "#projects" },
     highlight: "Applied supervised learning, feature engineering, and model evaluation in PREDIXA, comparing its predictions against actual market outcomes.",
   },
 
   // Upper level
-  {
-    code: "CSE 4308",
-    title: "Artificial Intelligence",
-    term: "Fall 2025",
-    tier: "upper",
-    topics: "Heuristic search, deduction, learning, knowledge representation, and reasoning under uncertainty, with applications like intelligent agents, planning, and natural language.",
-  },
-  {
-    code: "CSE 4321",
-    title: "Software Testing & Maintenance",
-    term: "Spring 2026",
-    tier: "upper",
-    topics: "Software quality assurance, formal reviews, verification and validation, testing techniques, regression testing, and the types of software maintenance.",
-    highlight: "Found and fixed the faults in a Java tokenizer, then validated the fixes with control flow graphs, path testing, and a JUnit test suite.",
-  },
-  {
-    code: "CSE 4316 / 4317",
-    title: "Computer System Design Project I & II",
-    term: "Fall 2025 – Spring 2026",
-    tier: "upper",
-    topics: "A two-semester, industry-style capstone with a multidisciplinary team: requirements, planning, and design, then implementation, testing, deployment, and a final demo.",
-    highlight: "Built PREDIXA with my team, a full-stack stock analytics platform. I developed the web app, integrated the machine learning services, and set up CI/CD in Azure DevOps, then demoed it at Senior Design Demo Day in April 2026.",
-    related: { label: "See PREDIXA", href: "#projects" },
-  },
   {
     code: "CSE 3330",
     title: "Database Systems & File Structures",
@@ -124,13 +99,42 @@ export const courses: Course[] = [
     topics: "Process synchronization, scheduling, memory management, file systems, protection, and deadlocks, plus loaders, linkers, and assemblers.",
   },
   {
-    code: "CSE 3302",
-    title: "Programming Languages",
+    code: "CSE 4316 / 4317",
+    title: "Computer System Design Project I & II",
+    term: "Fall 2025 – Spring 2026",
+    tier: "upper",
+    topics: "A two-semester, industry-style capstone with a multidisciplinary team: requirements, planning, and design, then implementation, testing, deployment, and a final demo.",
+    highlight: "Built PREDIXA with my team, a full-stack stock analytics platform. I developed the web app, integrated the machine learning services, and set up CI/CD in Azure DevOps, then demoed it at Senior Design Demo Day in April 2026.",
+  },
+  {
+    code: "CSE 4321",
+    title: "Software Testing & Maintenance",
     term: "Spring 2026",
     tier: "upper",
-    secondary: true,
-    topics: "How to specify a language’s syntax and semantics, and how procedural, functional, logic, and object-oriented paradigms compare.",
-    highlight: "Wrote a stack-based Reverse Polish Notation evaluator in Python.",
+    topics: "Software quality assurance, formal reviews, verification and validation, testing techniques, regression testing, and the types of software maintenance.",
+    highlight: "Found and fixed the faults in a Java tokenizer, then validated the fixes with control flow graphs, path testing, and a JUnit test suite.",
+  },
+  {
+    code: "CSE 4308",
+    title: "Artificial Intelligence",
+    term: "Fall 2025",
+    tier: "upper",
+    topics: "Heuristic search, deduction, learning, knowledge representation, and reasoning under uncertainty, with applications like intelligent agents, planning, and natural language.",
+  },
+  {
+    code: "CSE 4360",
+    title: "Autonomous Robot Design & Programming",
+    term: "Fall 2026",
+    tier: "upper",
+    topics: "Kinematics, dynamics, control, and sensors, with projects building and programming both simulated and real robots.",
+    highlight: "Programmed a LEGO EV3 robot to navigate a mapped environment with A* pathfinding and wheel-encoder odometry.",
+  },
+  {
+    code: "CSE 4381",
+    title: "Information Security II",
+    term: "Fall 2026",
+    tier: "upper",
+    topics: "Symmetric and public key cryptography, cryptographic protocols, malware, network attacks and defenses, data security, privacy, and wireless security.",
   },
   {
     code: "CSCI 3412",
@@ -148,6 +152,15 @@ export const courses: Course[] = [
     school: "CU Denver",
     topics: "Internet protocols, network devices, network security, and performance.",
     highlight: "Wrote client and server programs in C using sockets, applying Kurose and Ross’s Computer Networking: A Top-Down Approach.",
+  },
+  {
+    code: "CSE 3302",
+    title: "Programming Languages",
+    term: "Spring 2026",
+    tier: "upper",
+    secondary: true,
+    topics: "How to specify a language’s syntax and semantics, and how procedural, functional, logic, and object-oriented paradigms compare.",
+    highlight: "Wrote a stack-based Reverse Polish Notation evaluator in Python.",
   },
   {
     code: "CSCI 4591",
@@ -199,23 +212,6 @@ export const courses: Course[] = [
     topics: "Academic credit for my Fixed Income Technology internship.",
     related: { label: "The internship", href: "#experience/janus-henderson" },
   },
-  {
-    code: "CSE 4360",
-    title: "Autonomous Robot Design & Programming",
-    term: "Fall 2026",
-    tier: "upper",
-    inProgress: true,
-    topics: "Kinematics, dynamics, control, and sensors, with projects building and programming both simulated and real robots.",
-    highlight: "Programmed a LEGO EV3 robot to navigate a mapped environment with A* pathfinding and wheel-encoder odometry.",
-  },
-  {
-    code: "CSE 4381",
-    title: "Information Security II",
-    term: "Fall 2026",
-    tier: "upper",
-    inProgress: true,
-    topics: "Symmetric and public key cryptography, cryptographic protocols, malware, network attacks and defenses, data security, privacy, and wireless security.",
-  },
 
   // Foundations
   { code: "CSCI 2421", title: "Data Structures & Program Design", term: "Fall 2023", tier: "foundation", school: "CU Denver", topics: "Data structures, abstract data types, sorting, searching, and recursion." },
@@ -247,9 +243,9 @@ export const courses: Course[] = [
   { code: "ENGL 1020", title: "Core Composition I", term: "Fall 2022", tier: "gened", school: "CU Denver" },
   { code: "IE 2308", title: "Economics for Engineers", term: "Fall 2024", tier: "gened" },
   { code: "POLS 2311", title: "Government of the United States", term: "Fall 2024", tier: "gened" },
-  { code: "POLS 2312", title: "State & Local Government", term: "Fall 2026", tier: "gened", inProgress: true },
-  { code: "HIST 1302", title: "U.S. History Since 1865", term: "Fall 2026", tier: "gened", inProgress: true },
-  { code: "HIST 1331", title: "American Technology & Science I", term: "Fall 2026", tier: "gened", inProgress: true },
+  { code: "POLS 2312", title: "State & Local Government", term: "Fall 2026", tier: "gened" },
+  { code: "HIST 1302", title: "U.S. History Since 1865", term: "Fall 2026", tier: "gened" },
+  { code: "HIST 1331", title: "American Technology & Science I", term: "Fall 2026", tier: "gened" },
   { code: "DIVR 2315", title: "Introduction to LGBTQ+ Studies", term: "Fall 2024", tier: "gened" },
   { code: "ART 1301", title: "Art Appreciation", term: "Spring 2026", tier: "gened" },
   { code: "ENGR 1101", title: "Engineering for Transfers", term: "Fall 2024", tier: "gened" },

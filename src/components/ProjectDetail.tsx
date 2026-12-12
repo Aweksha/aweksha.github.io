@@ -1,18 +1,17 @@
 import { experienceHref, experiences } from "../data/experience";
 import { pageNumber, pages, type PageId } from "../data/pages";
-import { projectHref, projectsIn, type Project } from "../data/projects";
+import { projectHref, projectsInPageOrder, type Project } from "../data/projects";
 import ToolTags from "./ToolTags";
 
 const linkLabels = { live: "Live site", code: "Code", video: "Watch demo" } as const;
 
-/** The page at #<tab>/<project-id>: everything about one project. `tab` is the tab it was opened from. */
+/** The page at #projects/<project-id>: everything about one project. */
 function ProjectDetail({ project, tab }: { project: Project; tab: PageId }) {
   const tabPage = pages.find((p) => p.id === tab)!;
   const origin = project.experience ? experiences.find((e) => e.id === project.experience) : undefined;
-  const siblings = projectsIn(project.category);
-  const index = siblings.indexOf(project);
-  const previous = siblings[index - 1];
-  const next = siblings[index + 1];
+  const index = projectsInPageOrder.indexOf(project);
+  const previous = projectsInPageOrder[index - 1];
+  const next = projectsInPageOrder[index + 1];
   const links = (Object.keys(linkLabels) as (keyof typeof linkLabels)[]).filter((kind) => project.links?.[kind]);
 
   return (
@@ -57,7 +56,7 @@ function ProjectDetail({ project, tab }: { project: Project; tab: PageId }) {
         </div>
       </div>
 
-      <nav className="detail-pager" aria-label={`More from ${pages.find((p) => p.id === project.category)?.label}`}>
+      <nav className="detail-pager" aria-label="More projects">
         {previous ? (
           <a href={projectHref(previous)}>
             <span className="section-label"><span aria-hidden="true">←</span> Previous</span>

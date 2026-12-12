@@ -5,7 +5,7 @@ import ExperienceScrapbook from "./components/ExperienceScrapbook";
 import ExperienceDetail from "./components/ExperienceDetail";
 import ContactLinks from "./components/ContactLinks";
 import ContactPage from "./components/ContactPage";
-import ProjectGrid from "./components/ProjectGrid";
+import ProjectsPage from "./components/ProjectGrid";
 import AcademicPage from "./components/AcademicPage";
 import ProjectDetail from "./components/ProjectDetail";
 import { profile } from "./data/profile";
@@ -18,13 +18,8 @@ const currentRoute = () => parseHash(window.location.hash);
 
 const pageBodies: Record<PageId, ReactNode> = {
   experience: <ExperienceScrapbook />,
-  projects: (
-    <ProjectGrid category="projects" empty={<div className="empty-state"><span className="section-label">In the making</span><h2>Making room for the work.</h2><p>Project write-ups are on their way.</p></div>} />
-  ),
+  projects: <ProjectsPage />,
   academic: <AcademicPage />,
-  fun: (
-    <ProjectGrid category="fun" empty={<div className="empty-state"><span className="section-label">Room to play</span><h2>Little projects belong here, too.</h2><p>The first experiments will land here soon.</p></div>} />
-  ),
   about: (
     <>
       <div className="about-layout">

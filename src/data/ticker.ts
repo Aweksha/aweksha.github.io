@@ -29,5 +29,5 @@ export const tickerItems: TickerItem[] = [
   { tag: "Led", value: "Git & code review for every student team in CSE 3310", href: "#experience/cse-3310-ta" },
   { tag: "New", value: "bondMIND: bond pricing checked against QuantLib", href: "#projects/bondmind" },
   { tag: "Presented", value: "My migration tool design to Janus Henderson’s tech org", href: "#experience/janus-henderson" },
-  { tag: "Just for fun", value: "Is that compliment backhanded? Ask my detector", href: "#fun/toxic-language-detector" },
+  { tag: "Just for fun", value: "Is that compliment backhanded? Ask my detector", href: "#projects/toxic-language-detector" },
 ];

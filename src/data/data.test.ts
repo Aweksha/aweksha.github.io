@@ -19,7 +19,9 @@ const strayNotes = (tags: string[], notes: Record<string, string> = {}) =>
 describe("routing", () => {
   it("parses tabs and experience detail pages", () => {
     expect(parseHash("")).toEqual({ route: "home" });
-    expect(parseHash("#fun")).toEqual({ route: "fun", detail: undefined });
+    expect(parseHash("#about")).toEqual({ route: "about", detail: undefined });
+    expect(parseHash("#fun/pong")).toEqual({ route: "projects", detail: "pong" });
+    expect(parseHash("#academic/printtokens-testing")).toEqual({ route: "projects", detail: "printtokens-testing" });
     expect(parseHash("#experience/janus-henderson")).toEqual({ route: "experience", detail: "janus-henderson" });
     expect(parseHash("#not-a-page")).toEqual({ route: "home" });
   });
@@ -31,10 +33,9 @@ describe("routing", () => {
     expect(isValidRoute("#nowhere")).toBe(false);
   });
 
-  it("links to a project card only on a tab that shows it", () => {
+  it("opens every project from the Projects tab", () => {
     expect(isValidRoute("#projects/bondmind")).toBe(true);
-    expect(isValidRoute("#academic/predixa")).toBe(true);
-    expect(isValidRoute("#fun/bondmind")).toBe(false);
+    expect(isValidRoute("#about/bondmind")).toBe(false);
     expect(isValidRoute("#projects/no-such-project")).toBe(false);
   });
 });
@@ -78,6 +79,19 @@ describe("experience", () => {
 });
 
 describe("projects", () => {
+  it("feature three or four projects", () => {
+    const featured = projects.filter((p) => p.featured);
+    expect(featured.length).toBeGreaterThanOrEqual(3);
+    expect(featured.length).toBeLessThanOrEqual(4);
+  });
+
+  it("only name courses that exist on Academic Work", () => {
+    const codes = courses.map((c) => c.code);
+    for (const project of projects.filter((p) => p.course)) {
+      expect(codes, project.id).toContain(project.course);
+    }
+  });
+
   it("have a card sentence short enough to show in full", () => {
     for (const project of projects) {
       expect(project.blurb.length, project.id).toBeLessThanOrEqual(110);
