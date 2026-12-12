@@ -10,7 +10,9 @@ import CompactTags from "./CompactTags";
 export function ProjectCard({ project }: { project: Project }) {
   return (
     <li className="project-card is-link">
-      {project.image && <img className="project-image" src={project.image.src} alt={project.image.alt} loading="lazy" />}
+      {project.image
+        ? <img className="project-image" src={project.image.src} alt="" loading="lazy" />
+        : <div className="project-image project-image--placeholder" aria-hidden="true"><span>{project.title}</span></div>}
       <div className="project-body">
         {(project.meta || project.status) && (
           <div className="project-meta">
@@ -19,7 +21,7 @@ export function ProjectCard({ project }: { project: Project }) {
           </div>
         )}
         <h2><a className="entry-link" href={projectHref(project)}>{project.title}</a></h2>
-        <p className="project-summary">{project.summary}</p>
+        <p className="project-summary">{project.blurb}</p>
         <CompactTags tags={project.tags} />
         <div className="card-footer">
           <span className="entry-more" aria-hidden="true">Read more <span>→</span></span>

@@ -8,7 +8,7 @@
 export const pages = [
   {
     id: "experience",
-    label: "Experience Scrapbook",
+    label: "Experience",
     eyebrow: "Where I’ve been",
     intro: "An internship, research, and teaching roles, and what each one taught me about building software and leading teams.",
   },

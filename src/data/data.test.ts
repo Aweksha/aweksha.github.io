@@ -57,6 +57,13 @@ describe("pages", () => {
 });
 
 describe("experience", () => {
+  it("has a card sentence short enough to show in full", () => {
+    for (const experience of experiences) {
+      const text = experience.blurb ?? experience.summary;
+      expect(text.length, experience.id).toBeLessThanOrEqual(experience.featured ? 180 : 120);
+    }
+  });
+
   it("has unique ids and slugs", () => {
     expect(duplicates(experiences.map((e) => e.id))).toEqual([]);
     expect(duplicates(experiences.map((e) => e.slug))).toEqual([]);
@@ -71,6 +78,21 @@ describe("experience", () => {
 });
 
 describe("projects", () => {
+  it("have a card sentence short enough to show in full", () => {
+    for (const project of projects) {
+      expect(project.blurb.length, project.id).toBeLessThanOrEqual(110);
+      expect(project.blurb, project.id).toMatch(/[.!?]$/);
+    }
+  });
+
+  const screenshots = Object.keys(import.meta.glob("/public/projects/*"));
+
+  it("only use screenshots that exist in /public/projects", () => {
+    for (const project of projects.filter((p) => p.image)) {
+      expect(screenshots, project.id).toContain(`/public${project.image!.src}`);
+    }
+  });
+
   it("have unique ids", () => {
     expect(duplicates(projects.map((p) => p.id))).toEqual([]);
   });

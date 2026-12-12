@@ -27,8 +27,32 @@ const pageBodies: Record<PageId, ReactNode> = {
   ),
   about: (
     <>
-      <div className="about-layout"><h2>A little context.</h2><div className="about-copy"><p>I’m studying computer science at UT Arlington, with graduation planned for December 2026. My experience spans web development, AI research, financial technology, and teaching.</p><p>Along the way, I’ve taught digital skills in Nepal, supported student teams, and worked on tools that connect data with the people who use it.</p><p>This portfolio brings those experiences together, with space for the smaller things I make out of curiosity.</p><a className="text-link" href="#experience">Explore my experience <span aria-hidden="true">→</span></a></div></div>
-      <div className="about-layout"><h2>Get in touch.</h2><div className="about-copy"><p>I’m looking for full-time roles starting after December 2026. I’d love to hear from you.</p><a className="text-link" href="#contact">Say hello <span aria-hidden="true">→</span></a></div></div>
+      <div className="about-layout">
+        <div className="about-aside">
+          {profile.photo && <img className="about-photo" src={profile.photo} alt={`${profile.name}`} />}
+          <h2>Why I build.</h2>
+        </div>
+        <div className="about-copy">
+          <p>From 2017 to 2022, I organized digital skills classes for women in remote communities in Nepal. We covered Excel, data entry, e-forms, and some Python, and I partnered with companies across Nepali industries so the women I trained could get hired or take on outsourced work.</p>
+          <p>That taught me that skills only matter when they lead somewhere real, and that the people who do the hard work deserve the credit for it. I still feel that way about girls who code: when they succeed, it’s their work, not luck.</p>
+          <p>Since then I’ve mentored engineering and software teams as a TA at CU Denver and UT Arlington, done AI research, interned in Fixed Income Technology at Janus Henderson, and graduated from UTA in December 2026 with a 4.0 GPA.</p>
+          <a className="text-link" href="#experience/nepal">Read about the Nepal work <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div className="about-layout">
+        <h2>How I work.</h2>
+        <div className="about-copy">
+          <p>I like owning a problem from the first messy question to something people actually use: planning it, building it, testing it, and explaining it to the people who depend on it. That’s why I’m looking at both software engineering and project management roles.</p>
+          <a className="text-link" href="#projects">See what I’ve built <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div className="about-layout">
+        <h2>Get in touch.</h2>
+        <div className="about-copy">
+          <p>I’m looking for full-time roles starting January 2027. I’d love to hear from you.</p>
+          <a className="text-link" href="#contact">Say hello <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
     </>
   ),
   contact: <ContactPage />,
@@ -37,6 +61,7 @@ const pageBodies: Record<PageId, ReactNode> = {
 function App() {
   const [{ route: active, detail }, setRoute] = useState(currentRoute);
   const mainRef = useRef<HTMLElement>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
   const page = pages.find((p) => p.id === active);
   const experience = active === "experience" && detail ? findExperience(detail) : undefined;
   const project = active !== "home" && active !== "experience" && detail && projectShownOn(active, detail) ? findProject(detail) : undefined;
@@ -45,6 +70,7 @@ function App() {
     const navigate = () => {
       if (window.location.hash === "#main-content") return;
       setRoute(currentRoute());
+      setMenuOpen(false);
       window.scrollTo(0, 0);
       mainRef.current?.focus({ preventScroll: true });
     };
@@ -61,9 +87,20 @@ function App() {
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <TopTicker />
-      <header className="site-header">
+      <header className="site-header" data-menu-open={menuOpen}>
         <a className="wordmark" href="#" aria-current={active === "home" ? "page" : undefined}>{profile.name}<span aria-hidden="true">.</span></a>
-        <nav aria-label="Main navigation">
+        <button
+          type="button"
+          className="menu-toggle"
+          aria-expanded={menuOpen}
+          aria-controls="site-nav"
+          onClick={() => setMenuOpen((open) => !open)}
+          onKeyDown={(event) => { if (event.key === "Escape") setMenuOpen(false); }}
+        >
+          <span className="menu-icon" aria-hidden="true" />
+          {menuOpen ? "Close" : "Menu"}
+        </button>
+        <nav id="site-nav" aria-label="Main navigation" onClick={() => setMenuOpen(false)} onKeyDown={(event) => { if (event.key === "Escape") setMenuOpen(false); }}>
           {pages.map((p) => (
             <a key={p.id} href={`#${p.id}`} aria-current={active === p.id ? "page" : undefined}>
               {p.label}

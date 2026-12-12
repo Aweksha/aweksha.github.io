@@ -31,7 +31,7 @@ export type Course = {
 export const credentials = {
   degree: "B.S. in Computer Science",
   school: "The University of Texas at Arlington",
-  graduation: "Expected December 2026",
+  graduation: "Graduated December 2026",
   gpa: "4.0",
   transfer: "Transferred from the University of Colorado Denver (2022 – 2024)",
   honors: [

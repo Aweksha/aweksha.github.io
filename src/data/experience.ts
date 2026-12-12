@@ -1,7 +1,7 @@
 /**
  * src/data/experience.ts
  *
- * Source of truth for the Experience Scrapbook page.
+ * Source of truth for the Experience page.
  * Each entry renders as a distinct paper artifact, but every artifact
  * carries the same placard: role, then organization, then dateLabel.
  */
@@ -35,6 +35,10 @@ export type Experience = {
   shortLabel: string;
   /** The one sentence someone remembers. */
   summary: string;
+  /** A shorter sentence for the overview card, when `summary` is too long to fit. */
+  blurb?: string;
+  /** Shown first, as a wide card, on the Experience page and the home page. */
+  featured?: boolean;
   /** What you did, most impressive first. Three or four is plenty. */
   bullets: string[];
   /** "Built with". */
@@ -131,6 +135,8 @@ export const experiences: Experience[] = [
 
     shortLabel: "Technology + Finance",
     summary: "Built software for the Fixed Income Technology team across three projects: research data migration, a fixed income analytics app, and quant reporting automation.",
+    blurb: "Built a research data migration tool, a fixed income analytics app, and quant reporting automation, and presented the migration design to the whole technology org.",
+    featured: true,
     bullets: [
       "Designed and built a C# migration tool that turned an acquired firm’s research into structured records in the research database, with an automated, owner-approved email workflow for data intake",
       "Built frontend and backend features for a Company Tear Sheet app in Angular and ASP.NET, including API endpoints, SQL and Snowflake queries, and charts for fixed income metrics like option-adjusted spread (OAS) and duration (OAD)",
@@ -252,6 +258,7 @@ export const experiences: Experience[] = [
 
     shortLabel: "Design + Makerspace",
     summary: "TA for ENGR 1200, Fundamentals of Engineering Design Innovation, mentoring engineering teams from problem definition to working prototype.",
+    blurb: "Mentored engineering design teams from problem definition to working prototype.",
     bullets: [
       "Formed project teams using personality assessments so students landed in groups that worked well together",
       "Taught the 4 Ds of engineering design and supported teams through each stage",
@@ -335,6 +342,12 @@ export const experiencesByDate = [...experiences].sort((a, b) =>
 
 /** Newest first, for a resume-style list on the deeper page. */
 export const experiencesRecentFirst = [...experiencesByDate].reverse();
+
+/** The Experience page's order: featured roles first, then newest first. */
+export const experiencesForOverview = [
+  ...experiencesRecentFirst.filter((e) => e.featured),
+  ...experiencesRecentFirst.filter((e) => !e.featured),
+];
 
 export const experienceHref = (experience: Experience) => `#experience/${experience.slug}`;
 

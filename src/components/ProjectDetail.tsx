@@ -33,6 +33,8 @@ function ProjectDetail({ project, tab }: { project: Project; tab: PageId }) {
         </div>
       )}
 
+      {project.image && <img className="detail-image detail-hero-image" src={project.image.src} alt={project.image.alt} />}
+
       <div className="detail-layout">
         <dl className="detail-facts">
           {project.meta && <div><dt>When</dt><dd>{project.meta}</dd></div>}
@@ -52,7 +54,6 @@ function ProjectDetail({ project, tab }: { project: Project; tab: PageId }) {
               <ul className="entry-bullets">{project.highlights.map((item) => <li key={item}>{item}</li>)}</ul>
             </section>
           )}
-          {project.image && <img className="detail-image" src={project.image.src} alt={project.image.alt} loading="lazy" />}
         </div>
       </div>
 

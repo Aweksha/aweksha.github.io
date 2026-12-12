@@ -14,11 +14,13 @@ export const profile = {
   email,
   firstName: "Aweksha",
   status: "Open to full-time roles",
-  statusDetail: "Graduating December 2026",
+  statusDetail: "Starting January 2027",
+  /** A photo of you for the About page. Put it in /public, e.g. "/aweksha.jpg". Empty hides it. */
+  photo: "",
   links: [
     { label: "Email", href: `mailto:${email}` },
     { label: "LinkedIn", href: "" }, // "https://www.linkedin.com/in/…"
-    { label: "GitHub", href: "" }, // "https://github.com/…"
+    { label: "GitHub", href: "https://github.com/Aweksha" },
     { label: "Résumé", href: "" }, // drop resume.pdf in /public, then "/resume.pdf"
   ] satisfies ProfileLink[],
 };

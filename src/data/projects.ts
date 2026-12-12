@@ -15,8 +15,10 @@ export type Project = {
   id: string;
   title: string;
   category: ProjectCategory;
-  /** One or two sentences: what it is and what you did. */
+  /** One or two sentences: what it is and what you did. Shown on the project's own page. */
   summary: string;
+  /** One complete sentence for the small card. Keep it under 110 characters so it never gets cut off. */
+  blurb: string;
   /** Optional detail bullets for a bigger project. */
   highlights?: string[];
   tags: string[];
@@ -50,6 +52,7 @@ export const projects: Project[] = [
     course: "CSE 4316 / 4317",
     meta: "Senior Design · 2025 – 2026",
     summary: "Our two-semester senior design capstone: a full-stack stock analytics platform that forecasts 20 large US stocks from a date about 30 days in the past, then grades every forecast against what actually happened.",
+    blurb: "Our senior design capstone: a stock analytics platform that forecasts 20 US stocks and grades every forecast.",
     highlights: [
       "Built the web app end to end: a React and TypeScript frontend connected to an Express API and Python machine learning services",
       "Built the interactive stock charts, market data views, and prediction screens",
@@ -82,6 +85,8 @@ export const projects: Project[] = [
     category: "projects",
     meta: "Personal project · 2026",
     summary: "A fixed-income analytics app I built on my own after my internship at Janus Henderson and PREDIXA: explore bonds, compare the real U.S. Treasury yield curve across dates, and watch how a bond’s price reacts when its yield moves.",
+    blurb: "A bond analytics app with a pricing engine I wrote from scratch and checked against QuantLib.",
+    image: { src: "/projects/bondmind.jpg", alt: "The bondMIND Bond Explorer: filters and a table of bonds with yield, duration, and spread" },
     highlights: [
       "Three tools: a Bond Explorer with filters and per-bond risk figures, a yield curve comparison over real Treasury data since 2019, and a price simulator that shows where duration and convexity estimates miss",
       "Wrote the pricing engine from scratch: cash flows, accrued interest, clean and dirty price, yield to maturity, duration, convexity, and DV01. It turns the Treasury par curve into a zero curve and prices each bond off it with a Z-spread",
@@ -115,6 +120,8 @@ export const projects: Project[] = [
     category: "projects",
     meta: "Personal project · Dec 2026",
     summary: "A home-affordability planner: answer a few questions about your income, costs, and savings, and it works out how many years it would take to save a down payment on an entry-level home in your city, and whether you could then afford the mortgage.",
+    blurb: "Shows how many years it would take to save for a home in your city, and whether you could afford it.",
+    image: { src: "/projects/reality-gap.jpg", alt: "The REALity Gap landing page, asking how far you are from owning a home" },
     highlights: [
       "Simulates your savings month by month against a moving target: taxes, essential costs, debt, an emergency fund that fills first, and home prices that keep rising while you save",
       "Names the gap holding you back: an income gap, a housing market gap where prices outrun your savings, a mortgage qualification gap, or an achievable path",
@@ -149,6 +156,8 @@ export const projects: Project[] = [
     status: "Simulation",
     experience: "janus",
     summary: "A simulation of the research migration project from my Janus Henderson internship, rebuilt from scratch so I can show how that kind of pipeline works. Bond research documents go through extract, classify, transform, validate, and load into a data warehouse in the browser, then sync to a simulated research system, and every stage is animated so you can watch the data move.",
+    blurb: "A simulation of my Janus Henderson migration project that turns bond research into warehouse records.",
+    image: { src: "/projects/research-migration-lab.jpg", alt: "Research Migration Lab’s pipeline, from upload through extract, transform, validate, and warehouse" },
     highlights: [
       "A representation, not the real thing: it uses synthetic documents, schemas I designed, and a stand-in research system. None of Janus Henderson’s code, data, or systems are in it",
       "Parses uploaded HTML and text files safely: the document is never attached to the page, and scripts, styles, and embeds are stripped. One sample hides a script to prove it never runs",
@@ -178,6 +187,7 @@ export const projects: Project[] = [
     category: "academic",
     meta: "CSE 4360 · Fall 2026 · Team of 3",
     summary: "Built three LEGO EV3 robots that plan, react and compete on their own: a map-based navigator, a fire-fighting robot with no map, and a soccer robot that plays against another team’s robot.",
+    blurb: "Three LEGO EV3 robots that find their way on a map, put out a fire, and play soccer on their own.",
     highlights: [
       "Planned routes with A* pathfinding, keeping a safe clearance around obstacles, and calibrated wheel-encoder odometry so the robot hit target coordinates",
       "Designed a behavior-based fire robot that explored an unknown house, found the fire and put out a real candle with a fan, finding it in 6 of 6 final runs with no false alarms",
@@ -209,6 +219,7 @@ export const projects: Project[] = [
     category: "academic",
     meta: "CSE 4321 · Spring 2026",
     summary: "Found and fixed the faults in a Java tokenizer program, then proved the fixes with systematic testing.",
+    blurb: "Found and fixed the faults in a Java tokenizer, then proved the fixes with systematic tests.",
     highlights: [
       "Modeled each method with control flow graphs and designed test cases to meet edge-coverage criteria",
       "Wrote a JUnit test suite to check the program’s behavior and expose its faults",
@@ -227,6 +238,7 @@ export const projects: Project[] = [
     category: "academic",
     meta: "CSE 4334 · Spring 2026",
     summary: "Explored a dataset of 9,343 restaurants across 3,361 US cities to find patterns in what restaurants have in common.",
+    blurb: "Clustered and modeled 9,343 restaurants across 3,361 US cities to find what they have in common.",
     highlights: [
       "Cleaned and preprocessed the data, and engineered features for modeling",
       "Grouped similar restaurants with K-means clustering",
@@ -247,6 +259,7 @@ export const projects: Project[] = [
     category: "academic",
     meta: "CSCI 3761 · CU Denver · Spring 2024",
     summary: "Wrote client and server programs in C to learn how networked applications talk to each other.",
+    blurb: "Client and server programs in C that show how networked applications talk to each other.",
     highlights: [
       "Used socket programming to build both sides of a client-server application",
       "Applied concepts from Kurose and Ross’s Computer Networking: A Top-Down Approach",
@@ -264,6 +277,8 @@ export const projects: Project[] = [
     category: "fun",
     meta: "Nov 2026",
     summary: "Paste any message and an LLM decides whether it’s a compliment, a spicy compliment, a backhanded one, neutral, or plain toxic.",
+    blurb: "Paste a message and an LLM tells you if it’s a compliment, a backhanded one, or plain toxic.",
+    image: { src: "/projects/toxic-language-detector.jpg", alt: "The Toxic Language Detector: a text box to paste a message and an Analyze button" },
     highlights: [
       "Rates how harmful a message is and flags categories like insult, harassment, or threat",
       "Translates backhanded compliments into what they really mean, and suggests a kinder way to say toxic messages",
@@ -290,6 +305,7 @@ export const projects: Project[] = [
     meta: "2026",
     status: "In development",
     summary: "Describe a situation in your own words, and an AI with the mind of a literature genius suggests the perfect literary word for it.",
+    blurb: "Describe a situation and an AI suggests the perfect literary word for it.",
     tags: ["AI", "LLM API", "Prompt Design"],
   },
   {
@@ -299,6 +315,8 @@ export const projects: Project[] = [
     meta: "Jun 2025 · Internship day one",
     experience: "janus",
     summary: "Built on my first day interning at Janus Henderson, to get comfortable with Angular, TypeScript, and the Node toolchain before diving into the team’s codebase.",
+    blurb: "Built on my first day at Janus Henderson to get comfortable with Angular and TypeScript.",
+    image: { src: "/projects/pink-calculator.jpg", alt: "The Pink Calculator in basic mode, with a history panel beside it" },
     tags: ["Angular", "TypeScript", "Node.js", "CSS"],
     links: {
       live: "https://aweksha.github.io/pink-calculator/",
@@ -311,6 +329,7 @@ export const projects: Project[] = [
     category: "fun",
     meta: "High school",
     summary: "A Pong game I built with Pygame back when it was brand new to me, to figure out how game loops, collisions, and keyboard input really work.",
+    blurb: "A Pong game I built in Pygame to learn how game loops, collisions, and keyboard input work.",
     tags: ["Python", "Pygame"],
     links: {
       live: "https://aweksha.github.io/snek-pong/",
