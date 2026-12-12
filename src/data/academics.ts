@@ -39,6 +39,14 @@ export const credentials = {
     { name: "Honor Roll", terms: "Spring 2025" },
     { name: "Freshman Distinction Roll", terms: "Fall 2024" },
   ],
+  certifications: [
+    {
+      name: "Databricks Fundamentals Accreditation",
+      issuer: "Databricks Academy",
+      date: "Dec 2026",
+      href: "/certificates/databricks-fundamentals.pdf",
+    },
+  ],
 };
 
 export const courses: Course[] = [

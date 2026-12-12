@@ -78,6 +78,20 @@ function AcademicPage() {
             ))}
           </ul>
         </div>
+        {credentials.certifications.length > 0 && (
+          <div className="credential-certs">
+            <p className="section-label">Certifications</p>
+            <ul>
+              {credentials.certifications.map((cert) => (
+                <li key={cert.name}>
+                  <strong>{cert.name}</strong>
+                  <span>{cert.issuer} · {cert.date}</span>
+                  <a className="project-origin" href={cert.href} target="_blank" rel="noreferrer">View certificate <span aria-hidden="true">↗</span></a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
 
       {projects.length > 0 && (
