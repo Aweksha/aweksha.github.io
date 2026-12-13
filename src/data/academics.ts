@@ -49,6 +49,12 @@ export const credentials = {
       date: "Dec 2026",
       href: "/certificates/databricks-fundamentals.pdf",
     },
+    {
+      name: "SQL (Intermediate)",
+      issuer: "HackerRank",
+      date: "Dec 2026",
+      href: "/certificates/hackerrank-sql-intermediate.pdf",
+    },
   ],
 };
 
