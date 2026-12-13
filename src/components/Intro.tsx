@@ -1,4 +1,5 @@
 import ContactLinks from "./ContactLinks";
+import { CredentialsStrip } from "./Credentials";
 import { ExperienceCard } from "./ExperienceScrapbook";
 import { ProjectCard } from "./ProjectGrid";
 import { profile } from "../data/profile";
@@ -25,6 +26,14 @@ function Intro() {
           <a className="button-primary" href="#projects">See my projects <span aria-hidden="true">→</span></a>
           <a className="button-secondary" href="#contact">Get in touch</a>
           <ContactLinks className="link-row link-row--buttons" skipEmail />
+        </div>
+      </section>
+
+      <section className="home-section" aria-labelledby="home-credentials-heading">
+        <h2 id="home-credentials-heading" className="home-section-title">Credentials</h2>
+        <div>
+          <CredentialsStrip />
+          <a className="text-link" href="#academic">See all coursework <span aria-hidden="true">→</span></a>
         </div>
       </section>
 

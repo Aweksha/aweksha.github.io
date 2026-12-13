@@ -36,7 +36,7 @@ export const credentials = {
   school: "The University of Texas at Arlington",
   graduation: "Graduated December 2026",
   gpa: "4.0",
-  transfer: "Transferred from the University of Colorado Denver (2022 – 2024)",
+  transfer: "Transferred from the University of Colorado Denver (2022\u00a0–\u00a02024)",
   honors: [
     { name: "President’s List", terms: "Fall 2025 · Spring 2026" },
     { name: "Honor Roll", terms: "Spring 2025" },
