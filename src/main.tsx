@@ -1,6 +1,6 @@
-import "@fontsource-variable/bricolage-grotesque/opsz.css";
-import "@fontsource-variable/dm-sans/opsz.css";
-import "@fontsource-variable/dm-sans/opsz-italic.css";
+import "@fontsource-variable/newsreader/opsz.css";
+import "@fontsource-variable/geist/wght.css";
+import "@fontsource-variable/geist-mono/wght.css";
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
