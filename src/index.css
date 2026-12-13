@@ -321,7 +321,6 @@ details[open] > summary .course-chevron { transform: rotate(225deg) translate(-2
 
 .foundation-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; margin-top: 20px; border-top: 1px solid var(--line-strong); }
 .foundation-list li { border-bottom: 1px solid var(--line); }
-.gened .foundation-list li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 2px 16px; padding: 14px 0; }
 .foundation-item, .foundation-item summary { display: grid; grid-template-columns: 96px minmax(0, 1fr) 16px; gap: 2px 16px; padding: 14px 0; }
 details.foundation-item { display: block; padding: 0; }
 .foundation-item summary { list-style: none; cursor: pointer; border-radius: var(--radius-sm); transition: background-color 0.2s var(--ease); }
@@ -345,10 +344,10 @@ details.foundation-item { display: block; padding: 0; }
 .gened-count { font-size: 13px; font-weight: 400; color: var(--ink-3); }
 .gened > summary .course-chevron { margin-left: auto; align-self: center; }
 .gened .foundation-list { margin: 0 24px 12px; border-top-color: var(--line); }
-.course-more { margin-top: 28px; }
-.course-more > summary > span:first-child { font-size: 18px; }
-.course-more .course-rows { margin: 0 24px 8px; border-top-color: var(--line); }
-.course-more .course-rows > li:last-child { border-bottom: 0; }
+.gened .foundation-list > li:last-child { border-bottom: 0; }
+/* Foundations and General Education: closed by default, stacked tight. */
+.course-extras { display: grid; gap: 14px; }
+.course-extras-note { margin: 0 24px 14px; font-size: 14px; line-height: 1.6; color: var(--ink-3); }
 .course-row summary:focus-visible, .gened > summary:focus-visible { outline: 2px solid var(--mauve); outline-offset: 2px; border-radius: var(--radius-sm); }
 
 .project-card:only-child { grid-column: 1 / -1; max-width: 760px; }
@@ -437,8 +436,8 @@ button:focus-visible { outline: 2px solid var(--action); outline-offset: 3px; }
   .gened > summary { padding: 18px; }
   .gened > summary > span:first-child { font-size: 18px; }
   .gened .foundation-list { margin: 0 18px 8px; }
-  .course-more .course-rows { margin: 0 18px 4px; }
-  .course-more > summary > span:first-child { font-size: 16px; }
+  .course-extras-note { margin: 0 18px 12px; }
+  .foundation-body { margin: 0 0 16px; }
   .back-link { margin-bottom: 28px; }
   .detail-org { font-size: 15px; }
   .detail-layout { grid-template-columns: 1fr; gap: 36px; margin-top: 36px; padding-top: 28px; }

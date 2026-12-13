@@ -1,4 +1,4 @@
-import { coursesIn, credentials, type Course } from "../data/academics";
+import { courseGroups, coursesIn, credentials, type Course } from "../data/academics";
 import { projectHref, projectsForCourse } from "../data/projects";
 
 function CourseMeta({ course }: { course: Course }) {
@@ -63,12 +63,60 @@ function CourseRows({ items }: { items: Course[] }) {
   );
 }
 
+/** A course I built something in or have a story about: shown as a card. */
+const hasWork = (course: Course) => Boolean(course.highlight) || projectsForCourse(course.code).length > 0;
+
+function CourseCard({ course }: { course: Course }) {
+  return (
+    <li className="core-course">
+      <CourseMeta course={course} />
+      <h3>{course.title}</h3>
+      {course.topics && <p className="course-topics">{course.topics}</p>}
+      <CourseBuilt course={course} />
+      {course.highlight && (
+        <details className="core-more">
+          <summary>What I did <span className="course-chevron" aria-hidden="true" /></summary>
+          <p>{course.highlight}</p>
+        </details>
+      )}
+      {course.related && (
+        <a className="project-origin" href={course.related.href}>{course.related.label} <span aria-hidden="true">→</span></a>
+      )}
+    </li>
+  );
+}
+
+/** Compact list for the collapsed groups. Courses with a catalog description open to show it. */
+function FoundationList({ items }: { items: Course[] }) {
+  return (
+    <ul className="foundation-list">
+      {items.map((course) => {
+        const label = (
+          <>
+            <span className="course-code">{course.code}</span>
+            <span className="course-title">{course.title}</span>
+            <span className="course-term">{course.term}{course.school && ` · ${course.school}`}</span>
+          </>
+        );
+        return (
+          <li key={course.code}>
+            {course.topics ? (
+              <details className="foundation-item">
+                <summary>{label}<span className="course-chevron" aria-hidden="true" /></summary>
+                <div className="foundation-body"><CourseDetails course={course} /></div>
+              </details>
+            ) : <div className="foundation-item">{label}</div>}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 /** Credentials, then coursework from most to least relevant, with what I built in each class. */
 function AcademicPage() {
-  const upper = coursesIn("upper");
-  const main = upper.filter((c) => !c.secondary);
-  const more = upper.filter((c) => c.secondary);
-  const genEds = coursesIn("gened");
+  const open = courseGroups.filter((group) => !group.collapsed);
+  const collapsed = courseGroups.filter((group) => group.collapsed);
 
   return (
     <div className="academic">
@@ -109,86 +157,36 @@ function AcademicPage() {
       </section>
 
 
-      <section className="course-section" aria-labelledby="core-heading">
-        <h2 id="core-heading" className="course-section-title">Core coursework</h2>
-        <ul className="core-courses">
-          {coursesIn("core").map((course) => (
-            <li className="core-course" key={course.code}>
-              <CourseMeta course={course} />
-              <h3>{course.title}</h3>
-              {course.topics && <p className="course-topics">{course.topics}</p>}
-              <CourseBuilt course={course} />
-              {course.highlight && (
-                <details className="core-more">
-                  <summary>What I did <span className="course-chevron" aria-hidden="true" /></summary>
-                  <p>{course.highlight}</p>
-                </details>
-              )}
-              {course.related && (
-                <a className="project-origin" href={course.related.href}>{course.related.label} <span aria-hidden="true">→</span></a>
-              )}
-            </li>
-          ))}
-        </ul>
-      </section>
+      {open.map((group) => {
+        const items = coursesIn(group.id);
+        const cards = items.filter(hasWork);
+        const rows = items.filter((course) => !hasWork(course));
+        return (
+          <section className="course-section" aria-labelledby={`${group.id}-heading`} key={group.id}>
+            <h2 id={`${group.id}-heading`} className="course-section-title">{group.title}</h2>
+            <p className="course-section-note">{group.description}</p>
+            {cards.length > 0 && <ul className="core-courses">{cards.map((course) => <CourseCard course={course} key={course.code} />)}</ul>}
+            {rows.length > 0 && <div className="course-group"><CourseRows items={rows} /></div>}
+          </section>
+        );
+      })}
 
-      <section className="course-section" aria-labelledby="upper-heading">
-        <h2 id="upper-heading" className="course-section-title">Upper-level coursework</h2>
-        <p className="course-section-note">Most relevant first. Open a course to see what it covered.</p>
-        <div className="course-group"><CourseRows items={main} /></div>
-        <details className="gened course-more">
-          <summary>
-            <span>More upper-level coursework</span>
-            <span className="gened-count">{more.length} courses</span>
-            <span className="course-chevron" aria-hidden="true" />
-          </summary>
-          <CourseRows items={more} />
-        </details>
-      </section>
-
-      <section className="course-section" aria-labelledby="foundation-heading">
-        <h2 id="foundation-heading" className="course-section-title">Foundations</h2>
-        <p className="course-section-note">Lower-level computer science, math, and physics. Open a computing course to see what it covered.</p>
-        <ul className="foundation-list">
-          {coursesIn("foundation").map((course) => {
-            const label = (
-              <>
-                <span className="course-code">{course.code}</span>
-                <span className="course-title">{course.title}</span>
-                <span className="course-term">{course.term}{course.school && ` · ${course.school}`}</span>
-              </>
-            );
-            return (
-              <li key={course.code}>
-                {course.topics ? (
-                  <details className="foundation-item">
-                    <summary>{label}<span className="course-chevron" aria-hidden="true" /></summary>
-                    <div className="foundation-body"><CourseDetails course={course} /></div>
-                  </details>
-                ) : <div className="foundation-item">{label}</div>}
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-
-      <details className="gened">
-        <summary>
-          <span>General education</span>
-          <span className="gened-count">{genEds.length} courses</span>
-          <span className="course-chevron" aria-hidden="true" />
-        </summary>
-        <ul className="foundation-list">
-          {genEds.map((course) => (
-            <li key={course.code}>
-              <span className="course-code">{course.code}</span>
-              <span className="course-title">{course.title}</span>
-              <span className="course-term">{course.term}{course.school && ` · ${course.school}`}</span>
-            </li>
-          ))}
-        </ul>
-      </details>
-
+      <div className="course-extras">
+        {collapsed.map((group) => {
+          const items = coursesIn(group.id);
+          return (
+            <details className="gened" key={group.id}>
+              <summary>
+                <span>{group.title}</span>
+                <span className="gened-count">{items.length} courses</span>
+                <span className="course-chevron" aria-hidden="true" />
+              </summary>
+              <p className="course-extras-note">{group.description}</p>
+              <FoundationList items={items} />
+            </details>
+          );
+        })}
+      </div>
     </div>
   );
 }

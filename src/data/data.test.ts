@@ -3,7 +3,7 @@
  * duplicate ids, links to pages that don't exist, and tool notes for tags a card doesn't show.
  */
 import { describe, expect, it } from "vitest";
-import { courses } from "./academics";
+import { courseGroups, courses } from "./academics";
 import { experiences } from "./experience";
 import { projectHref, projects } from "./projects";
 import { pages } from "./pages";
@@ -125,15 +125,18 @@ describe("academics", () => {
     expect(duplicates(courses.map((c) => c.code))).toEqual([]);
   });
 
-  it("feature exactly four core courses", () => {
-    expect(courses.filter((c) => c.tier === "core")).toHaveLength(4);
+  it("put every visible group to use, and only collapse the last two", () => {
+    for (const group of courseGroups) expect(courses.some((c) => c.tier === group.id), group.id).toBe(true);
+    expect(courseGroups.filter((g) => g.collapsed).map((g) => g.id)).toEqual(["foundation", "gened"]);
+  });
+
+  it("show Fall 2026 courses as completed that term", () => {
+    for (const code of ["CSE 4360", "CSE 4381", "HIST 1302", "HIST 1331", "POLS 2312"]) {
+      expect(courses.find((c) => c.code === code)?.term, code).toBe("Fall 2026");
+    }
   });
 
   it.each(courses.filter((c) => c.related).map((c) => [c.code, c] as const))("%s links to a real page", (_, c) => {
     expect(isValidRoute(c.related!.href)).toBe(true);
-  });
-
-  it("only mark upper-level courses as secondary", () => {
-    expect(courses.filter((c) => c.secondary && c.tier !== "upper")).toEqual([]);
   });
 });
