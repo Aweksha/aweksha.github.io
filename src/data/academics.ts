@@ -55,6 +55,12 @@ export const credentials = {
       date: "Dec 2026",
       href: "/certificates/hackerrank-sql-intermediate.pdf",
     },
+    {
+      name: "ASP.NET Core: Test-Driven Development",
+      issuer: "LinkedIn Learning",
+      date: "Dec 2026",
+      href: "/certificates/linkedin-aspnet-core-tdd.pdf",
+    },
   ],
 };
 
