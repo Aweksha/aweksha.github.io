@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import TopTicker from "./components/TopTicker";
+import SiteHeader from "./components/SiteHeader";
 import Intro from "./components/Intro";
 import ExperienceScrapbook from "./components/ExperienceScrapbook";
 import ExperienceDetail from "./components/ExperienceDetail";
@@ -15,6 +16,17 @@ import { pageNumber, pages, type PageId } from "./data/pages";
 import { parseHash, projectShownOn } from "./routes";
 
 const currentRoute = () => parseHash(window.location.hash);
+
+/** Where each page was scrolled to, so Back returns you to the same spot on a list. */
+const scrollKey = (hash: string) => `scroll:${hash || "#"}`;
+function saveScroll(hash: string, top: number) {
+  try { sessionStorage.setItem(scrollKey(hash), String(Math.round(top))); } catch { /* storage off: Back just starts at the top */ }
+}
+function savedScroll(hash: string) {
+  try { return Number(sessionStorage.getItem(scrollKey(hash))) || 0; } catch { return 0; }
+}
+/** History entries we've already shown are tagged, so arriving on a tagged one means the visitor went Back (or Forward). */
+const markVisited = () => window.history.replaceState({ ...window.history.state, visited: true }, "");
 
 const pageBodies: Record<PageId, ReactNode> = {
   experience: <ExperienceScrapbook />,
@@ -54,24 +66,37 @@ const pageBodies: Record<PageId, ReactNode> = {
 };
 
 function App() {
-  const [{ route: active, detail }, setRoute] = useState(currentRoute);
+  const [route, setRoute] = useState(currentRoute);
+  const { route: active, detail } = route;
   const mainRef = useRef<HTMLElement>(null);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const restoreTo = useRef<number | null>(null);
   const page = pages.find((p) => p.id === active);
   const experience = active === "experience" && detail ? findExperience(detail) : undefined;
   const project = active !== "home" && active !== "experience" && detail && projectShownOn(active, detail) ? findProject(detail) : undefined;
 
   useEffect(() => {
+    let shownHash = window.location.hash;
+    markVisited();
     const navigate = () => {
       if (window.location.hash === "#main-content") return;
+      saveScroll(shownHash, window.scrollY);
+      shownHash = window.location.hash;
+      const returning = window.history.state?.visited === true;
+      markVisited();
+      restoreTo.current = returning ? savedScroll(shownHash) : 0;
       setRoute(currentRoute());
-      setMenuOpen(false);
-      window.scrollTo(0, 0);
-      mainRef.current?.focus({ preventScroll: true });
     };
     window.addEventListener("hashchange", navigate);
     return () => window.removeEventListener("hashchange", navigate);
   }, []);
+
+  // Once the new page has rendered: top of the page for a new visit, the old spot after Back. Then move focus to it.
+  useLayoutEffect(() => {
+    if (restoreTo.current === null) return;
+    window.scrollTo({ top: restoreTo.current, behavior: "instant" });
+    restoreTo.current = null;
+    mainRef.current?.focus({ preventScroll: true });
+  }, [route]);
 
   useEffect(() => {
     const label = experience ? `${experience.role}, ${experience.organization}` : project ? project.title : page?.label;
@@ -82,27 +107,7 @@ function App() {
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <TopTicker />
-      <header className="site-header" data-menu-open={menuOpen}>
-        <a className="wordmark" href="#" aria-current={active === "home" ? "page" : undefined}>{profile.name}<span aria-hidden="true">.</span></a>
-        <button
-          type="button"
-          className="menu-toggle"
-          aria-expanded={menuOpen}
-          aria-controls="site-nav"
-          onClick={() => setMenuOpen((open) => !open)}
-          onKeyDown={(event) => { if (event.key === "Escape") setMenuOpen(false); }}
-        >
-          <span className="menu-icon" aria-hidden="true" />
-          {menuOpen ? "Close" : "Menu"}
-        </button>
-        <nav id="site-nav" aria-label="Main navigation" onClick={() => setMenuOpen(false)} onKeyDown={(event) => { if (event.key === "Escape") setMenuOpen(false); }}>
-          {pages.map((p) => (
-            <a key={p.id} href={`#${p.id}`} aria-current={active === p.id ? "page" : undefined}>
-              {p.label}
-            </a>
-          ))}
-        </nav>
-      </header>
+      <SiteHeader active={active} />
       <main id="main-content" ref={mainRef} tabIndex={-1} className="page" key={experience?.id ?? project?.id ?? active}>
         {experience ? (
           <ExperienceDetail experience={experience} />
