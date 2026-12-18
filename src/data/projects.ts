@@ -20,6 +20,8 @@ export type Project = {
   summary: string;
   /** One complete sentence for the small card. Keep it under 110 characters so it never gets cut off. */
   blurb: string;
+  /** Featured cards only: one short line of proof with one number or check, shown in mono under the blurb. Only confirmed facts. */
+  proof?: string;
   /** Optional detail bullets for a bigger project. */
   highlights?: string[];
   tags: string[];
@@ -56,6 +58,7 @@ export const projects: Project[] = [
     meta: "Personal project · Dec 2026",
     summary: "A home-affordability planner: answer a few questions about your income, costs, and savings, and it works out how many years it would take to save a down payment on an entry-level home in your city, and whether you could then afford the mortgage.",
     blurb: "Shows how many years it would take to save for a home in your city, and whether you could afford it.",
+    proof: "Zillow data for 1,204 Texas cities · live mortgage rates",
     image: { src: "/projects/reality-gap.jpg", alt: "The REALity Gap landing page, asking how far you are from owning a home" },
     highlights: [
       "Simulates your savings month by month against a moving target: taxes, essential costs, debt, an emergency fund that fills first, and home prices that keep rising while you save",
@@ -90,6 +93,7 @@ export const projects: Project[] = [
     meta: "Personal project · 2026",
     summary: "A fixed-income analytics app I built on my own after my internship at Janus Henderson and PREDIXA: explore bonds, compare the real U.S. Treasury yield curve across dates, and watch how a bond’s price reacts when its yield moves.",
     blurb: "A bond analytics app with a pricing engine I wrote from scratch and checked against QuantLib.",
+    proof: "Pricing engine checked against QuantLib",
     image: { src: "/projects/bondmind.jpg", alt: "The bondMIND Bond Explorer: filters and a table of bonds with yield, duration, and spread" },
     highlights: [
       "Three tools: a Bond Explorer with filters and per-bond risk figures, a yield curve comparison over real Treasury data since 2019, and a price simulator that shows where duration and convexity estimates miss",
@@ -126,6 +130,7 @@ export const projects: Project[] = [
     meta: "Senior Design · 2025 – 2026",
     summary: "Our two-semester senior design capstone: a full-stack stock analytics platform that forecasts 20 large US stocks from a date about 30 days in the past, then grades every forecast against what actually happened.",
     blurb: "Our senior design capstone: a stock analytics platform that forecasts 20 US stocks and grades every forecast.",
+    proof: "Volatility forecasts: R² 0.45 vs. 0.004 baseline",
     highlights: [
       "Built the web app end to end: a React and TypeScript frontend connected to an Express API and Python machine learning services",
       "Built the interactive stock charts, market data views, and prediction screens",
@@ -164,6 +169,7 @@ export const projects: Project[] = [
     experience: "janus",
     summary: "A simulation of the research migration project from my Janus Henderson internship, rebuilt from scratch so I can show how that kind of pipeline works. Bond research documents go through extract, classify, transform, validate, and load into a data warehouse in the browser, then sync to a simulated research system, and every stage is animated so you can watch the data move.",
     blurb: "A simulation of my Janus Henderson migration project that turns bond research into warehouse records.",
+    proof: "63 tests · SHA-256 duplicate checks",
     image: { src: "/projects/research-migration-lab.jpg", alt: "Research Migration Lab’s pipeline, from upload through extract, transform, validate, and warehouse" },
     highlights: [
       "A representation, not the real thing: it uses synthetic documents, schemas I designed, and a stand-in research system. None of Janus Henderson’s code, data, or systems are in it",
@@ -186,6 +192,40 @@ export const projects: Project[] = [
     links: {
       live: "https://aweksha.github.io/research-migration-lab/",
       code: "https://github.com/Aweksha/research-migration-lab",
+    },
+  },
+  {
+    id: "aspen-ridge-living",
+    title: "Aspen Ridge Living",
+    category: "projects",
+    meta: "Personal project · Dec 2026",
+    summary: "An interactive apartment site for a fictional Denver community, built as a custom WordPress theme and plugin. Visitors filter twelve apartments by size, availability, and rent, explore them on an SVG floor map, and open a page for each home with its floor plan.",
+    blurb: "A WordPress apartment site where you filter twelve homes and pick one on an interactive floor map.",
+    image: { src: "/projects/aspen-ridge-living.jpg", alt: "The Aspen Ridge Living home page: “Pick a floor. Pick a home. See the price.” beside a floor map preview and a unit card" },
+    highlights: [
+      "An SVG floor map drawn from REST API data, usable with a mouse, touch, or the keyboard, with each unit’s status shown in text as well as color",
+      "Filters for bedrooms, availability, and maximum rent update the map, the result cards, and a screen reader status message together",
+      "A custom post type, an amenity taxonomy, and eight ACF fields registered in code, served through a validated REST API",
+      "Six original floor plans, generated from code",
+      "Lighthouse 100 for performance and accessibility on the live demo, with the manual checks and remaining gaps written up too",
+      "The live demo is a static export of the WordPress site on GitHub Pages. The community, prices, and availability are made up",
+    ],
+    tags: ["WordPress", "PHP", "Timber", "Twig", "ACF", "SCSS", "JavaScript", "SVG", "axe-core", "Lighthouse"],
+    toolNotes: {
+      WordPress: "The CMS behind the site, with a custom theme and a plugin for the data model and REST API.",
+      PHP: "The plugin’s post type, taxonomy, custom fields, and REST routes, plus the theme’s controllers and view models.",
+      Timber: "Keeps the PHP controllers separate from the templates.",
+      Twig: "The theme’s templates and partials.",
+      ACF: "Eight custom fields for each unit, registered in code.",
+      SCSS: "The theme’s styles, compiled with Sass.",
+      JavaScript: "The floor map, filters, and floating header, as plain modules bundled with esbuild.",
+      SVG: "The floor map of each floor, and the floor plans.",
+      "axe-core": "Automated accessibility checks in the browser tests.",
+      Lighthouse: "Performance, accessibility, best practices, and SEO audits, recorded as the median of three runs.",
+    },
+    links: {
+      live: "https://aweksha.github.io/aspen-ridge-living/",
+      code: "https://github.com/Aweksha/aspen-ridge-living",
     },
   },
   {
@@ -373,6 +413,11 @@ export const findProject = (id: string) => projects.find((project) => project.id
 export const moreProjectsIn = (category: ProjectCategory) => projects.filter((p) => !p.featured && p.category === category);
 
 export const featuredProjects = projects.filter((p) => p.featured);
+
+/** The home page's flagship order. Must be exactly the featured projects. */
+export const homeProjects = ["bondmind", "predixa", "reality-gap", "research-migration-lab"]
+  .map(findProject)
+  .filter((p): p is Project => p !== undefined);
 
 /** The order the Projects tab shows them in, which the Previous / Next links follow too. */
 export const projectsInPageOrder = [...featuredProjects, ...moreProjectsIn("projects"), ...moreProjectsIn("academic"), ...moreProjectsIn("fun")];

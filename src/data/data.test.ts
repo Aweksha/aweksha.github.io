@@ -5,7 +5,7 @@
 import { describe, expect, it } from "vitest";
 import { courseGroups, courses } from "./academics";
 import { experiences } from "./experience";
-import { projectHref, projects } from "./projects";
+import { homeProjects, projectHref, projects } from "./projects";
 import { pages } from "./pages";
 import { tickerItems } from "./ticker";
 import { isValidRoute, parseHash } from "../routes";
@@ -83,6 +83,27 @@ describe("projects", () => {
     const featured = projects.filter((p) => p.featured);
     expect(featured.length).toBeGreaterThanOrEqual(3);
     expect(featured.length).toBeLessThanOrEqual(4);
+  });
+
+  it("show exactly the featured projects as home page flagships", () => {
+    const ids = (list: { id: string }[]) => list.map((p) => p.id).sort();
+    expect(ids(homeProjects)).toEqual(ids(projects.filter((p) => p.featured)));
+  });
+
+  // A proof line is one short mono line on a featured card. Unconfirmed numbers stay out (they're FILL IN comments in the data).
+  it.each([...projects, ...experiences].filter((item) => item.proof).map((item) => [item.id, item] as const))(
+    "%s has a short proof line on a featured card",
+    (_, item) => {
+      expect(item.featured).toBe(true);
+      expect(item.proof!.length).toBeLessThanOrEqual(60);
+      expect(item.proof).not.toMatch(/\.$/);
+    },
+  );
+
+  it("keep the featured experience card under 30 words", () => {
+    for (const experience of experiences.filter((e) => e.featured)) {
+      expect((experience.blurb ?? experience.summary).split(/\s+/).length, experience.id).toBeLessThan(30);
+    }
   });
 
   it("only name courses that exist on Academic Work", () => {

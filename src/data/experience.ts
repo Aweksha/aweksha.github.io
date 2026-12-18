@@ -37,6 +37,8 @@ export type Experience = {
   summary: string;
   /** A shorter sentence for the overview card, when `summary` is too long to fit. */
   blurb?: string;
+  /** Featured cards only: one short line of proof with one number, shown in mono under the blurb. Only confirmed facts. */
+  proof?: string;
   /** Shown first, as a wide card, on the Experience page and the home page. */
   featured?: boolean;
   /** What you did, most impressive first. Three or four is plenty. */
@@ -135,7 +137,8 @@ export const experiences: Experience[] = [
 
     shortLabel: "Technology + Finance",
     summary: "Built software for the Fixed Income Technology team across three projects: research data migration, a fixed income analytics app, and quant reporting automation.",
-    blurb: "Built a research data migration tool, a fixed income analytics app, and quant reporting automation, and presented the migration design to the whole technology org.",
+    blurb: "Built the C# tool that moved an acquired firm’s research into structured records, then presented its design to the whole technology org.",
+    // proof: FILL IN. Candidate, not yet confirmed: "Migrated 2,000+ research records"
     featured: true,
     bullets: [
       "Designed and built a C# migration tool that turned an acquired firm’s research into structured records in the research database, with an automated, owner-approved email workflow for data intake",

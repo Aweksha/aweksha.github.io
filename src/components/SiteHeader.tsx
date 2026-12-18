@@ -3,20 +3,28 @@ import { profile } from "../data/profile";
 import { pages } from "../data/pages";
 import { useTheme, type Theme } from "../theme";
 
+/**
+ * A small hanging lamp. Lit in light mode, off with a faint violet outline at night.
+ * Each press gives the cord one short tug; the glow itself fades in CSS.
+ */
 function ThemeToggle({ theme, onToggle, className }: { theme: Theme; onToggle: () => void; className: string }) {
+  const [tugs, setTugs] = useState(0);
   return (
     <button
       type="button"
       className={`theme-toggle ${className}`}
       aria-label={theme === "dark" ? "Switch to light mode" : "Switch to night mode"}
-      onClick={onToggle}
+      onClick={() => { setTugs((n) => n + 1); onToggle(); }}
     >
-      <svg className="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
-      </svg>
-      <svg className="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="12" r="4" />
-        <path d="M12 2.5v2M12 19.5v2M21.5 12h-2M4.5 12h-2M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4M18.7 18.7l-1.4-1.4M6.7 6.7 5.3 5.3" />
+      <svg className="lamp" viewBox="0 0 40 40" aria-hidden="true">
+        {/* A new key restarts the tug animation on every press. */}
+        <g key={tugs} className={tugs > 0 ? "lamp-hang is-tugging" : "lamp-hang"}>
+          <line className="lamp-cord" x1="20" y1="0" x2="20" y2="13" />
+          <circle className="lamp-glow lamp-glow--outer" cx="20" cy="24" r="11" />
+          <circle className="lamp-glow" cx="20" cy="24" r="7" />
+          <path className="lamp-shade" d="M15.5 13h9l3.5 8h-16z" />
+          <circle className="lamp-bulb" cx="20" cy="24" r="3" />
+        </g>
       </svg>
     </button>
   );

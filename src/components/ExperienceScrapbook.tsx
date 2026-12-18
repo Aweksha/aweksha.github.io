@@ -12,6 +12,7 @@ export function ExperienceCard({ experience }: { experience: Experience }) {
       <h2><a className="entry-link" href={experienceHref(experience)}>{experience.role}</a></h2>
       <p className="organization">{experience.organization}</p>
       <p className="experience-card-summary">{experience.blurb ?? experience.summary}</p>
+      {experience.proof && <p className="card-proof">{experience.proof}</p>}
       <CompactTags tags={experience.tags} max={experience.featured ? 6 : 3} />
       <span className="entry-more" aria-hidden="true">Read more <span>→</span></span>
     </li>

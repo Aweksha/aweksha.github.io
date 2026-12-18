@@ -6,11 +6,45 @@ import { ExperienceCard } from "./ExperienceScrapbook";
 import { ProjectCard } from "./ProjectGrid";
 import { profile } from "../data/profile";
 import { experiences } from "../data/experience";
-import { findProject, type Project } from "../data/projects";
+import { findProject, homeProjects, projectHref, projectsInPageOrder, type Project } from "../data/projects";
 
 /** The work shown on the home page, best first. */
 const featuredRoles = experiences.filter((e) => e.featured);
-const featuredProjects = ["reality-gap", "bondmind"].map(findProject).filter((p): p is Project => p !== undefined);
+const otherProjects = projectsInPageOrder.filter((p) => !p.featured);
+
+/**
+ * Desktop only: two screenshots in small browser frames, the back one tilted.
+ * Decoration, so it's hidden from screen readers and skipped by Tab; a click still opens the project.
+ */
+const heroShots = ["bondmind", "reality-gap"].map(findProject).filter((p): p is Project => Boolean(p?.image));
+
+function HeroShots() {
+  return (
+    <div className="hero-shots" aria-hidden="true">
+      {heroShots.map((project) => (
+        <a key={project.id} className="hero-shot" href={projectHref(project)} tabIndex={-1}>
+          <span className="hero-shot-bar"><i /><i /><i /></span>
+          <img src={project.image!.src} alt="" />
+        </a>
+      ))}
+    </div>
+  );
+}
+
+/** What I'm after, at a glance, plus one line on how I work. Pairs without a value stay hidden. */
+function LookingFor() {
+  const pairs = profile.lookingFor.filter((pair) => pair.value);
+  return (
+    <div className="looking-for">
+      <dl>
+        {pairs.map((pair) => (
+          <div key={pair.label}><dt>{pair.label}</dt><dd>{pair.value}</dd></div>
+        ))}
+      </dl>
+      <p>{profile.howIWork}</p>
+    </div>
+  );
+}
 
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -81,19 +115,24 @@ function Intro() {
   return (
     <>
       <section className="intro" aria-labelledby="intro-heading">
-        <p className="status"><span className="status-dot" aria-hidden="true" />{profile.status}<span className="status-detail"> · {profile.statusDetail}</span></p>
-        <Headline />
-        <p className="page-intro">
-          I graduated from UT Arlington with a 4.0 GPA.
-          As a <a href="#experience/janus-henderson">Janus Henderson</a> intern, I built a C# tool that moved an acquired firm’s research into structured records.
-          I’ve also built <a href="#projects/bondmind">bondMIND</a>, a bond pricing app checked against QuantLib, and <a href="#projects/reality-gap">The REALity Gap</a>, a home-affordability planner.
-        </p>
-        <p className="page-intro intro-looking">I’m looking for software engineering and project management roles starting January 2027.</p>
-        <div className="intro-actions">
-          <a className="button-primary magnetic" href="#projects" ref={magnetRef}><span className="magnetic-label">See my projects <span aria-hidden="true">→</span></span></a>
-          <a className="button-secondary" href="#contact">Get in touch</a>
-          <ContactLinks className="link-row link-row--buttons" skipEmail />
+        <div className="hero">
+          <div className="hero-text">
+            <p className="status"><span className="status-dot" aria-hidden="true" />{profile.status}<span className="status-detail"> · {profile.statusDetail}</span></p>
+            <Headline />
+            <p className="page-intro">
+              I graduated from UT Arlington with a 4.0 GPA.
+              As a <a href="#experience/janus-henderson">Janus Henderson</a> intern, I built a C# tool that moved an acquired firm’s research into structured records.
+              I’ve also built <a href="#projects/bondmind">bondMIND</a>, a bond pricing app checked against QuantLib, and <a href="#projects/reality-gap">The REALity Gap</a>, a home-affordability planner.
+            </p>
+            <div className="intro-actions">
+              <a className="button-primary magnetic" href="#projects" ref={magnetRef}><span className="magnetic-label">See my projects <span aria-hidden="true">→</span></span></a>
+              <a className="button-secondary" href="#contact">Get in touch</a>
+              <ContactLinks className="link-row link-row--buttons" skipEmail />
+            </div>
+          </div>
+          <HeroShots />
         </div>
+        <LookingFor />
       </section>
 
       <section className="home-section" aria-labelledby="home-credentials-heading">
@@ -119,10 +158,16 @@ function Intro() {
       <section className="home-section" aria-labelledby="home-projects-heading">
         <h2 id="home-projects-heading" className="home-section-title">Projects</h2>
         <div>
-          <ul className="project-grid home-grid">
-            {featuredProjects.map((project) => <ProjectCard key={project.id} project={project} />)}
+          <ul className="project-grid home-grid home-flagships">
+            {homeProjects.map((project) => <ProjectCard key={project.id} project={project} />)}
           </ul>
-          <a className="text-link" href="#projects">All projects <span aria-hidden="true">→</span></a>
+          <p className="also-built">
+            <span>Also built:</span>{" "}
+            {otherProjects.map((project, i) => (
+              <Fragment key={project.id}>{i > 0 && <span aria-hidden="true"> · </span>}<a href={projectHref(project)}>{project.title}</a></Fragment>
+            ))}
+            <a className="also-built-all" href="#projects">All projects <span aria-hidden="true">→</span></a>
+          </p>
         </div>
       </section>
     </>

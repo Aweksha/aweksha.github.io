@@ -19,10 +19,19 @@ export const profile = {
   photo: "",
   links: [
     { label: "Email", href: `mailto:${email}` },
-    { label: "LinkedIn", href: "" }, // "https://www.linkedin.com/in/…"
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/aweksha/" },
     { label: "GitHub", href: "https://github.com/Aweksha" },
-    { label: "Résumé", href: "" }, // drop resume.pdf in /public, then "/resume.pdf"
+    { label: "Résumé", href: "/resume.pdf" }, // the Software Engineering version
   ] satisfies ProfileLink[],
+  /** The "What I'm looking for" strip under the home hero. Pairs with an empty value are hidden. */
+  lookingFor: [
+    { label: "Roles", value: "Software engineering · Project management" },
+    { label: "Interests", value: "Fintech, data, full-stack" },
+    { label: "Location", value: "Arlington, TX" }, // from the résumé header
+    { label: "Start", value: "January 2027" },
+  ],
+  /** One line under that strip, shortened from About's "How I work". */
+  howIWork: "I like owning a problem from the first messy question to something people actually use: planning it, building it, testing it, and explaining it.",
 };
 
 export const contactLinks = profile.links.filter((link) => link.href);

@@ -17,6 +17,7 @@ function ContactPage() {
   const [copied, setCopied] = useState(false);
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [checked, setChecked] = useState<Set<Field>>(new Set());
+  const [composed, setComposed] = useState(false);
   const hasElsewhere = contactLinks.some((link) => !link.href.startsWith("mailto:"));
 
   const copyEmail = async () => {
@@ -68,6 +69,7 @@ function ContactPage() {
     const message = valueOf(form, "message");
     const subject = `${topic} — from ${name}`;
     const body = `${message}\n\n— ${name}\nReply to: ${replyTo}`;
+    setComposed(true);
     window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
@@ -100,12 +102,12 @@ function ContactPage() {
       <form className="contact-form" onSubmit={compose} onBlur={onLeave} onInput={onInput} noValidate>
         <p className="section-label">Or leave a note</p>
         <div className="field">
-          <label htmlFor="contact-name">Your name</label>
+          <label htmlFor="contact-name">Your name <span className="field-required">(required)</span></label>
           <input id="contact-name" name="name" autoComplete="name" placeholder="Jane Doe" required {...errorProps("name")} />
           {errorText("name")}
         </div>
         <div className="field">
-          <label htmlFor="contact-email">Your email</label>
+          <label htmlFor="contact-email">Your email <span className="field-required">(required)</span></label>
           <input id="contact-email" name="email" type="email" autoComplete="email" placeholder="jane@company.com" required {...errorProps("email")} />
           {errorText("email")}
         </div>
@@ -118,12 +120,21 @@ function ContactPage() {
           </select>
         </div>
         <div className="field">
-          <label htmlFor="contact-message">Message</label>
+          <label htmlFor="contact-message">Message <span className="field-required">(required)</span></label>
           <textarea id="contact-message" name="message" rows={6} placeholder="Hi Aweksha, …" required {...errorProps("message")} />
           {errorText("message")}
         </div>
         <button type="submit" className="button-primary">Write the email <span aria-hidden="true">→</span></button>
         <p className="form-note">This opens your email app with your note ready to send.</p>
+        {/* Nothing is sent from here, so this says what should have happened rather than claiming success. */}
+        <p className="form-success" role="status">
+          {composed && (
+            <>
+              <svg className="copy-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" /></svg>
+              Your email app should open with this note. If it didn’t, copy my address above.
+            </>
+          )}
+        </p>
       </form>
     </div>
   );
